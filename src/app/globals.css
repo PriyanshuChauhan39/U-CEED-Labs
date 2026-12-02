@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+body {
+  background: #16171a; /* only visible around the illustration on ultra-wide screens */
+  color: #1f2328;
+}
+
+/* Exam-portal typography: plain Arial for the interface,
+   Times for long instruction text. */
+.cbt-font {
+  font-family: Arial, Helvetica, sans-serif;
+}
+.cbt-serif {
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Website typography (menu + About page). */
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+.font-body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ─── Motion for the About page ───────────────────────────────
+   .rise    — fades and lifts in on page load (delay with --d)
+   .reveal  — same, but starts when scrolled into view (see Reveal.js)
+   Both are switched off for people who ask for reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Exam cubicle background (desktop layout)
+
+   The illustration is 1672 × 941 px  →  ratio 1.7768.
+   .cubicle-stage is a box with exactly that ratio, sized like
+   "background-size: cover" so it always fills the window.
+   Everything inside it is positioned in % of the image, so the
+   monitor screen stays aligned at any window size.
+   ───────────────────────────────────────────────────────────── */
+.cubicle-stage {
+  /* Cover the window, but never zoom in more than 1.25× past
+     "fit height" — otherwise on ultra-wide screens the monitor
+     would be cropped. */
+  --stage-w: min(max(100vw, 100vh * 1.7768), 100vh * 2.221);
+  --stage-h: calc(var(--stage-w) / 1.7768);
+
+  position: absolute;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  left: 50%;
+  transform: translateX(-50%);
+  /* When the image is taller than the window, crop more from the
+     bottom (keyboard) than the top, keeping the monitor in view. */
+  top: calc((100vh - var(--stage-h)) * 0.35);
+}
+
+/* The monitor's display area, measured from the image pixels:
+   x 311 → 1368, y 78 → 614 (inclusive, of 1672 × 941). */
+.monitor-screen {
+  position: absolute;
+  /* Covers the painted screen fully, including its soft (anti-aliased)
+     edge pixels, so no white sliver of the image shows around the UI. */
+  left: 18.6005%;  /* 311 / 1672 */
+  top: 8.2891%;    /* 78 / 941 */
+  width: 63.2775%; /* 1058 / 1672 */
+  height: 57.067%; /* 537 / 941 */
+  overflow: hidden;
+  border-radius: 0.35% / 0.7%;
+  /* Bezel-coloured background + a thin bezel-coloured ring: on
+     high-resolution (Retina) screens the edges land between device pixels,
+     so a hairline of the box background or the image's white screen could
+     peek out. Painting both in the bezel colour makes that hairline
+     invisible on every side. */
+  background: #1e1e20;
+  box-shadow: 0 0 0 2px #1e1e20;
+}
+
+/* .float-soft — gentle bob + slight rock for the About hero doodles.
+   --rot sets each piece's resting tilt; --d offsets its timing. */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(calc(var(--rot, 0deg) + 3deg));
+  }
+}
+.float-soft {
+  animation: float-soft 6.5s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-soft {
+    animation: none;
+    transform: rotate(var(--rot, 0deg));
+  }
+}
