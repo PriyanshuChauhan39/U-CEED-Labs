@@ -5,6 +5,7 @@
 // The exam screens keep their own exam-portal fonts (Arial / Times).
 import { Newsreader } from "next/font/google";
 import HandCursor from "@/components/site/HandCursor";
+import TapColour from "@/components/site/TapColour";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <HandCursor />
+        <TapColour />
       </body>
     </html>
   );
