@@ -1,7 +1,8 @@
 // SessionCard — one way to book time, on /resources: a paper ticket with
 // punched edges, a line of real holes and a stub in a second colour. It is
 // small at first; on hover it pops up, shows its text and the stub tears off
-// ("Session tickets" in globals.css). On touch screens it is always open.
+// ("Session tickets" in globals.css). On touch screens it opens as it scrolls
+// into the middle (site/ScrollHover.js).
 //   icon   "call", "review" or "question" (src/data/resources.js)
 //   meta   [large, small] words on the stub
 

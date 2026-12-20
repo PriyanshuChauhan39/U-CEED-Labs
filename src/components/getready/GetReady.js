@@ -119,8 +119,10 @@ export default function GetReady({ paper, onStart, onBack, onDone }) {
           ) : (
             // A new key per tip: the drawing starts again on a fresh page.
             <div key={index} className="flex min-h-0 flex-col items-center">
-              <div data-quiet>
-                <Sketch className="aspect-[200/210] h-[min(30svh,280px)] tablet:h-[min(26svh,210px)] phone:h-[min(22svh,170px)] [@media(max-height:480px)]:h-[22svh]">
+              {/* The width is written out: left to aspect-ratio, Safari puts the
+                  drawing too far left. */}
+              <div data-quiet className="[--tall:min(30svh,280px)] tablet:[--tall:min(26svh,210px)] phone:[--tall:min(22svh,170px)] [@media(max-height:480px)]:[--tall:22svh]">
+                <Sketch className="h-(--tall) w-[calc(var(--tall)*200/210)]">
                   <Drawing />
                 </Sketch>
               </div>

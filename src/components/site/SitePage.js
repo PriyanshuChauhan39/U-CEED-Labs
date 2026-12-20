@@ -3,6 +3,7 @@
 // everything marked data-quiet), footer. Other props go to the footer (SiteFooter.js).
 
 import LiveGrid from "@/components/sketch/LiveGrid";
+import ScrollHover from "./ScrollHover";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import SmoothScroll from "./SmoothScroll";
@@ -17,6 +18,7 @@ export default function SitePage({ withContact = true, children, ...footer }) {
         Skip to content
       </a>
       <SmoothScroll />
+      <ScrollHover />
       <SiteHeader />
       <main id="main" className="overflow-x-clip">
         <div className="relative isolate">

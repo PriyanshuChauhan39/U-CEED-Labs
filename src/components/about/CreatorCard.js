@@ -28,6 +28,7 @@ export default function CreatorCard() {
   const [isSwinging, setSwinging] = useState(false);
   return (
     <div
+      data-hover=""
       className={`creator-card relative ${isSwinging ? "is-swinging" : ""}`}
       onMouseEnter={() => setSwinging(true)}
       onAnimationEnd={(e) => e.animationName === "lanyard-push" && setSwinging(false)}

@@ -3,7 +3,7 @@
 // The panel hidden behind the footer sheet. It is pinned to the bottom of
 // the window, so scrolling lifts the sheet off it. Once enough of it shows,
 // the letters of U/CEED and a few stickers drop in, pile up, and can be
-// picked up and thrown with the mouse (or knocked with a tap on a phone).
+// picked up and thrown, with the mouse or a finger (a tap knocks a letter up).
 // Stickers with an `href` open that profile when clicked. Real physics: see
 // lib/physics.js. They fall once: scrolling away or opening another page
 // leaves the pile as it was, and only a page refresh starts it over.
@@ -36,6 +36,7 @@ const DROPS = [
   { sticker: "telegram", href: SOCIALS.telegram, x: 12, angle: 0.4, spin: -0.6, wait: 2.35, wide: true },
 ];
 const STEP = 1 / 120;
+const TAP = 8; // px a press may move and still be a tap
 
 // How the pile was left: { width, places }. Kept until the page is refreshed.
 let saved = null;
@@ -262,34 +263,55 @@ function dropPieces(panel, els, stage) {
     return [e.clientX - box.left, e.clientY - box.top];
   };
   const bodyOf = (target) => items.find(({ el }) => el.contains(target))?.body;
-  let start = [0, 0];
+
+  // Mouse and finger alike: press to take hold, move to drag, let go to
+  // throw. A press that hardly moved is a tap: it opens a sticker's link, and
+  // with a finger it knocks a letter up.
+  let press = null; // what is held: { id, body, isLink, x, y }
+  let moved = 0; // px this press went, also read by the click that follows it
   const onDown = (e) => {
     const body = bodyOf(e.target);
-    if (!body || e.pointerType === "touch") return;
-    e.preventDefault();
-    start = [e.clientX, e.clientY];
+    if (!body || !e.isPrimary || e.button > 0 || e.ctrlKey) return;
+    if (e.pointerType === "mouse") e.preventDefault(); // no text selection
+    press = { id: e.pointerId, body, isLink: Boolean(e.target.closest("a")), x: e.clientX, y: e.clientY };
+    moved = 0;
     world.grab(body, ...at(e));
     wake();
   };
   const onMove = (e) => {
-    if (world.isHolding()) world.drag(...at(e));
+    if (e.pointerId !== press?.id) return;
+    moved = Math.max(moved, Math.hypot(e.clientX - press.x, e.clientY - press.y));
+    world.drag(...at(e));
   };
-  const onUp = () => world.release();
-  // A tap (phones): knock the piece up, away from the finger.
-  const onClick = (e) => {
-    const body = bodyOf(e.target);
-    if (!body) return;
-    if (e.target.closest("a")) {
-      // Throwing a sticker is not a click on its link.
-      if (e.pointerType !== "touch" && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 6) e.preventDefault();
-      return;
-    }
-    if (e.pointerType !== "touch") return;
+  const letGo = () => {
+    press = null;
+    world.release();
+  };
+  const onUp = (e) => {
+    if (e.pointerId !== press?.id) return;
+    const { body, isLink } = press;
+    letGo();
+    if (e.type !== "pointerup" || e.pointerType === "mouse" || isLink || moved > TAP) return;
     const [x] = at(e);
+    // Whatever lies on top of it goes up as well, or it could not move.
+    for (const { body: b } of items) {
+      const near = 1 - Math.hypot(b.x - body.x, b.y - body.y) / (size * 2);
+      if (b !== body && near > 0 && b.y < body.y) b.vy = Math.min(b.vy, -700 - 400 * near);
+    }
     body.vy = -900;
     body.vx += (body.x - x) * 6;
-    body.w += (body.x - x) / size * 5 || 1.5;
+    body.w += ((body.x - x) / size) * 5 || 1.5;
     wake();
+  };
+  // Throwing a sticker is not a click on its link.
+  const onClick = (e) => {
+    if (moved > TAP && bodyOf(e.target)) e.preventDefault();
+  };
+  // While a finger holds a piece the page stays where it is, and a long
+  // press does not open the browser's menu. The start of a touch is left
+  // alone on a link, or its tap would not open it.
+  const onTouch = (e) => {
+    if (press && e.cancelable && !(press.isLink && e.type === "touchstart")) e.preventDefault();
   };
   // A new width means a new floor: start over.
   let resizeTimer;
@@ -305,6 +327,9 @@ function dropPieces(panel, els, stage) {
 
   panel.addEventListener("pointerdown", onDown);
   panel.addEventListener("click", onClick);
+  panel.addEventListener("touchstart", onTouch, { passive: false });
+  panel.addEventListener("touchmove", onTouch, { passive: false });
+  panel.addEventListener("contextmenu", onTouch);
   window.addEventListener("pointermove", onMove);
   window.addEventListener("pointerup", onUp);
   window.addEventListener("pointercancel", onUp);
@@ -312,12 +337,16 @@ function dropPieces(panel, els, stage) {
 
   function end() {
     save();
+    if (press) letGo();
     hasEnded = true;
     stage.current = null;
     cancelAnimationFrame(frame);
     clearTimeout(resizeTimer);
     panel.removeEventListener("pointerdown", onDown);
     panel.removeEventListener("click", onClick);
+    panel.removeEventListener("touchstart", onTouch);
+    panel.removeEventListener("touchmove", onTouch);
+    panel.removeEventListener("contextmenu", onTouch);
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerup", onUp);
     window.removeEventListener("pointercancel", onUp);

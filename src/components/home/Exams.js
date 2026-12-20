@@ -69,7 +69,7 @@ function ExamPaper({ exam, Holder, marker, pattern, logo, delay, first }) {
     { label: "Total marks", value: questions.reduce((sum, q) => sum + q.marks, 0) },
   ];
   return (
-    <Reveal as="article" delay={delay} className="exam-paper relative flex flex-col">
+    <Reveal as="article" delay={delay} data-hover="turns" className="exam-paper relative flex flex-col">
       <Holder>
         <div className="relative isolate px-5 pb-11 text-center tablet:pb-8 phone:pb-7">
           <div aria-hidden="true" className={`rising ${pattern}`} />

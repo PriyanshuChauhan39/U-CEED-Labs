@@ -4,6 +4,7 @@
 // a serif from Google Fonts, for the second half of headlines.
 // The exam screens keep their own exam-portal fonts (Arial / Times).
 import { Newsreader } from "next/font/google";
+import HandCursor from "@/components/site/HandCursor";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -24,7 +25,10 @@ export default function RootLayout({ children }) {
     // data-scroll-behavior: page changes jump to the top instantly, while
     // links within a page scroll smoothly.
     <html lang="en" data-scroll-behavior="smooth" className={`${newsreader.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <HandCursor />
+      </body>
     </html>
   );
 }

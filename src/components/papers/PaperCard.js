@@ -53,11 +53,12 @@ export default function PaperCard({ exam, year, paper, answerKey, index = 0, fli
   const [mark, word] = look.size;
   return (
     <div
+      data-hover=""
       className={`paper-card relative isolate ${move.sway ? "paper-sway" : ""}`}
       style={{ "--turn": `${move.turn * side}deg`, "--lift": `${move.lift ?? 0}px`, transformOrigin: `${50 + (move.pivot ?? 0) * side}% 100%` }}
     >
       {move.pencils.map(([x, height, lean]) => (
-        <Pencil key={x} colour={look.frame} style={{ left: `calc(${50 + x * side}% - 10px)`, top: -height, "--lean": `${lean * side}deg` }} />
+        <Pencil key={x} colour={look.frame} style={{ left: `calc(${50 + x * side}% - 10px * var(--art))`, top: `calc(${-height}px * var(--art))`, "--lean": `${lean * side}deg` }} />
       ))}
 
       <div className="rounded-[18px] p-2 pb-8 tablet:rounded-[15px] tablet:p-1.5 tablet:pb-7" style={{ background: look.frame, color: look.ink }}>
@@ -94,7 +95,7 @@ export default function PaperCard({ exam, year, paper, answerKey, index = 0, fli
 
 function Pencil({ colour, style }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 26 110" className="paper-pencil absolute -z-10 w-5" style={style}>
+    <svg aria-hidden="true" viewBox="0 0 26 110" className="paper-pencil art-20 absolute -z-10" style={style}>
       <path fill={colour} d="M0 34 13 0 26 34V110H0Z" />
       <path fill="#ffe9c9" d="M0 34 13 0 26 34 19.5 30 13 35 6.5 30Z" />
       <path fill="#0a0a0a" d="M8.6 11.5 13 0 17.4 11.5Z" />

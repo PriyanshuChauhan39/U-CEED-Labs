@@ -25,7 +25,7 @@ export default function SocialStickers({ channels }) {
         const [x, y, w] = wide;
         const [px, py, pw] = phone;
         return (
-          <li key={c.title} style={{ "--x": `${x}%`, "--y": `${y}%`, "--w": `${w}%`, "--px": `${px}%`, "--py": `${py}%`, "--pw": `${pw}%`, "--tilt": `${tilt}deg` }}>
+          <li key={c.title} data-hover="" style={{ "--x": `${x}%`, "--y": `${y}%`, "--w": `${w}%`, "--px": `${px}%`, "--py": `${py}%`, "--pw": `${pw}%`, "--tilt": `${tilt}deg` }}>
             <Reveal delay={i * 70}>
               <a href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`${c.title}: ${c.text}`} title={c.text} className={`sticker-link block rounded-[16px] ${FOCUS}`}>
                 <Sticker name={c.sticker} className="w-full" />

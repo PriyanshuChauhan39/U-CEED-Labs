@@ -14,7 +14,7 @@ import { ART } from "./art";
 
 export default function ResourceCard({ resource: r }) {
   return (
-    <a href={r.href} target="_blank" rel="noopener noreferrer" className={`resource-card group flex h-full flex-col rounded-[14px] border-2 border-ink bg-white p-3.5 tablet:p-2.5 phone:p-2 ${FOCUS}`}>
+    <a href={r.href} data-hover="" target="_blank" rel="noopener noreferrer" className={`resource-card group flex h-full flex-col rounded-[14px] border-2 border-ink bg-white p-3.5 tablet:p-2.5 phone:p-2 ${FOCUS}`}>
       <div className="relative grid aspect-[3/2] place-items-center overflow-hidden rounded-[8px]" style={{ background: `var(--color-${r.tone})` }}>
         {r.thumbnail ? (
           <Image src={r.thumbnail} alt="" fill sizes="(min-width: 1024px) 250px, 50vw" className="object-cover" />
@@ -31,7 +31,7 @@ export default function ResourceCard({ resource: r }) {
       <span className={`${DETAIL} mt-auto flex flex-wrap items-center justify-between gap-x-2 border-t border-ink/20 pt-2.5 phone:pt-2`}>
         <span className="inline-flex items-center gap-0.5 font-bold">
           <span className="hover-line">{r.cta}</span>
-          <Chevron className="transition-transform duration-300 group-hover:translate-x-0.5" />
+          <Chevron className="transition-transform duration-300 group-hover:translate-x-0.5 group-data-hovered:translate-x-0.5" />
         </span>
         {r.meta !== r.tag && <span className="text-muted">{r.meta.replace("Video, ", "")}</span>}
       </span>

@@ -19,7 +19,7 @@ export const SOCIALS = {
   youtubeJoin: "https://www.youtube.com/channel/UCXfNr5xDDggIIR25qIm2gqA/join",
   topmate: "https://topmate.io/priyanshu_chauhan33/",
   instagram: "https://www.instagram.com/priyanshuchauhhann/",
-  telegram: "https://t.me/+BugLVTekzzvszOTA1",
+  telegram: "https://t.me/+ugLVTekzzvszOTA1",
   discord: "https://discord.gg/4K5eUkS3hc",
   x: "https://x.com/PriyanshuC77637",
   linkedin: "https://www.linkedin.com/in/priyanshu-chauhan-4109a92b8/",

@@ -1,5 +1,6 @@
 // Action — the website's button: a small pill with a chevron. On hover the
-// pointed "Attempted" shape rises through it. No shadows.
+// pointed "Attempted" shape rises through it; on touch screens once, when
+// the button scrolls in (ScrollHover.js). No shadows.
 //   tone: "ink" (black), "light" (white, for black sections),
 //         "outline" (thin border), "outlineOnDark"
 //   size: how important it is. Buttons side by side share one size.
@@ -17,10 +18,10 @@
 import Link from "next/link";
 
 const TONES = {
-  ink: { box: "bg-ink text-white hover:text-ink", fill: "bg-sun" },
+  ink: { box: "bg-ink text-white hover:text-ink data-hovered:text-ink", fill: "bg-sun" },
   light: { box: "bg-white text-ink", fill: "bg-sun" },
-  outline: { box: "border border-ink/25 text-ink hover:border-ink hover:text-white", fill: "bg-ink" },
-  outlineOnDark: { box: "border border-white/35 text-white hover:border-white hover:text-ink", fill: "bg-white" },
+  outline: { box: "border border-ink/25 text-ink hover:border-ink hover:text-white data-hovered:border-ink data-hovered:text-white", fill: "bg-ink" },
+  outlineOnDark: { box: "border border-white/35 text-white hover:border-white hover:text-ink data-hovered:border-white data-hovered:text-ink", fill: "bg-white" },
 };
 
 export const SIZES = {
@@ -41,11 +42,12 @@ export default function Action({ href, tone = "ink", size = "secondary", chevron
       {...(isWeb ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...(isFile ? { download: true } : {})}
       className={`group/action relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-bold whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-current ${SIZES[size]} ${box} ${className}`}
+      data-hover={size === "primary" || size === "secondary" ? "once" : undefined}
       {...rest}
     >
       <span
         aria-hidden="true"
-        className={`absolute inset-x-[-12%] top-0 -z-10 h-[170%] translate-y-[102%] transition-transform duration-500 ease-[cubic-bezier(0.2,0.75,0.2,1)] group-hover/action:translate-y-[-40%] [clip-path:polygon(50%_0,100%_38%,100%_100%,0_100%,0_38%)] motion-reduce:transition-none ${fill}`}
+        className={`absolute inset-x-[-12%] top-0 -z-10 h-[170%] translate-y-[102%] transition-transform duration-500 ease-[cubic-bezier(0.2,0.75,0.2,1)] group-hover/action:translate-y-[-40%] group-data-hovered/action:translate-y-[-40%] [clip-path:polygon(50%_0,100%_38%,100%_100%,0_100%,0_38%)] motion-reduce:transition-none ${fill}`}
       />
       {chevron === "back" && <Chevron className="-ml-1 rotate-180" />}
       <span className="label">{children}</span>

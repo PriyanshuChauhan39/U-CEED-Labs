@@ -37,7 +37,7 @@ export default function PapersPage() {
           {/* Laptop: five in a row. Tablet: they wrap. Phone: a row to swipe.
               The top padding leaves room for the pencils, the bottom for the
               buttons: the footer would cover them. */}
-          <ul data-quiet className={`${WRAP} flex gap-4 pt-16 pb-5 tablet:gap-3 tablet:pt-12 phone:pt-7 phone:pb-7 sm:gap-y-20 tablet:gap-y-14 max-sm:snap-x max-sm:scroll-px-gutter max-sm:overflow-x-auto max-sm:[scrollbar-width:none] sm:flex-wrap sm:justify-center`}>
+          <ul data-quiet className={`${WRAP} flex gap-4 pt-16 pb-5 tablet:gap-3 tablet:pt-12 phone:pt-11 phone:pb-7 sm:gap-y-20 tablet:gap-y-14 max-sm:snap-x max-sm:scroll-px-gutter max-sm:overflow-x-auto max-sm:[scrollbar-width:none] sm:flex-wrap sm:justify-center`}>
             {papers.map((p, i) => (
               <li key={p.year} className="w-[calc((100%-64px)/5)] shrink-0 snap-start tablet:w-[158px] lg:tablet:w-[calc((100%-48px)/5)]">
                 <PaperCard exam={exam} index={i + row * 2} flip={row % 2 === 1} {...p} />

@@ -55,14 +55,14 @@ function Mentorship() {
         </h2>
         <p className={`${LEAD} mt-2 max-w-[52ch]`}>{MENTORSHIP.text}</p>
       </Reveal>
-      <ul data-quiet className="ticket-row mx-auto mt-below grid max-w-[220px] gap-5 md:max-w-[750px] md:grid-cols-3 md:gap-6">
+      <ul data-quiet className="ticket-row mx-auto mt-below grid tablet:mt-12 phone:mt-11">
         {MENTORSHIP.sessions.map((s, i) => (
-          <Reveal as="li" key={s.title} delay={i * 70}>
+          <Reveal as="li" key={s.title} delay={i * 70} data-hover="">
             <SessionCard session={s} />
           </Reveal>
         ))}
       </ul>
-      <div data-quiet className="mx-auto mt-14 flex w-fit flex-wrap justify-center gap-3 tablet:mt-10 phone:mt-8 phone:gap-2.5">
+      <div data-quiet className="mx-auto mt-14 flex w-fit flex-wrap justify-center gap-3 tablet:mt-13 phone:mt-11 phone:gap-2.5">
         <Action href={MENTORSHIP.profile} size="primary">
           Book a Session
         </Action>

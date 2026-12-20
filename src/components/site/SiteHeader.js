@@ -102,7 +102,7 @@ export default function SiteHeader() {
                   </li>
                 ))}
               </ul>
-              <Action href="/practice?start" onClick={close} className="mt-4 w-full">
+              <Action href="/practice?start" onClick={close} data-hover={undefined} className="mt-4 w-full">
                 Start Practising
               </Action>
             </div>

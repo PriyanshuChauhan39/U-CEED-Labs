@@ -74,13 +74,13 @@ export default function Shelves() {
 function Shelf({ href, title, text, children }) {
   return (
     <Reveal>
-      <Link href={href} className={`group mx-auto flex w-fit flex-col items-center rounded-[22px] text-center ${FOCUS}`}>
+      <Link href={href} data-hover="" className={`group mx-auto flex w-fit flex-col items-center rounded-[22px] text-center ${FOCUS}`}>
         <span aria-hidden="true" className="fan relative isolate block h-[calc(154px*var(--art))] art-116">
           {children}
         </span>
         <span className={`${H3} mt-14 inline-flex items-center gap-1.5 font-bold tablet:mt-10 phone:mt-8`}>
           <span className="hover-line">{title}</span>
-          <Chevron className="mt-1 size-[0.75em] transition-transform duration-300 group-hover:translate-x-1" />
+          <Chevron className="mt-1 size-[0.75em] transition-transform duration-300 group-hover:translate-x-1 group-data-hovered:translate-x-1" />
         </span>
         <span className={`${LEAD} mt-2`}>{text}</span>
       </Link>
@@ -94,7 +94,7 @@ function Sheet({ i, word, style, children }) {
   const side = Math.sign(i - 2);
   return (
     <span
-      className="absolute inset-0 flex flex-col rounded-[14px] p-1.5 tablet:rounded-[10px] tablet:p-1 transition-[translate] duration-500 ease-out group-hover:-translate-y-2"
+      className="absolute inset-0 flex flex-col rounded-[14px] p-1.5 tablet:rounded-[10px] tablet:p-1 transition-[translate] duration-500 ease-out group-hover:-translate-y-2 group-data-hovered:-translate-y-2"
       style={{ ...style, "--i": i - 2, "--shift": `${side * 18}%`, zIndex: 2 - Math.abs(i - 2), transitionDelay: `${Math.abs(i - 2) * 50}ms` }}
     >
       <span className="block min-h-0 grow">{children}</span>

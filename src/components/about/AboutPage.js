@@ -104,7 +104,7 @@ function WhoFor() {
       </Reveal>
       <ul data-quiet className={`persona-row ${BELOW} mx-auto grid max-w-[960px] gap-5 tablet:gap-3 md:grid-cols-2`}>
         {ABOUT.whoFor.personas.map((persona, i) => (
-          <Reveal as="li" key={persona.name} delay={(i % 2) * 90}>
+          <Reveal as="li" key={persona.name} delay={(i % 2) * 90} data-hover="">
             <PersonaCard persona={persona} {...CARDS[i]} delay={250 + i * 150} />
           </Reveal>
         ))}

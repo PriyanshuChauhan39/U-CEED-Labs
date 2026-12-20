@@ -84,7 +84,7 @@ function ReadyToBegin({ onBack, onNext }) {
 
   return (
     <div className="shrink-0 border-t border-zinc-300">
-      <label className="flex cursor-pointer items-start gap-2.5 px-4 pt-2.5 text-[12px] @max-3xl:px-6 leading-snug text-zinc-800">
+      <label className="flex items-start gap-2.5 px-4 pt-2.5 text-[12px] @max-3xl:px-6 leading-snug text-zinc-800">
         <input
           type="checkbox"
           checked={agreed}

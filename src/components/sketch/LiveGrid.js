@@ -2,8 +2,9 @@
 
 // LiveGrid — moving graph paper. The sheet glides
 // diagonally, and question markers pop up in its squares and fade again. On
-// black, the lines also light up near the pointer. Behind anything marked data-quiet
-// the markers stay faint, so text is easy to read. Behind data-quiet="clear"
+// black, the lines also light up near the pointer; on touch screens that light
+// wanders about where the reader looks. Behind anything marked data-quiet the
+// markers stay faint, so text is easy to read. Behind data-quiet="clear"
 // (blocks of small text) the lines turn pale as well.
 // It rests while off screen and stands still for "reduce motion".
 //   <LiveGrid />      fills one black section
@@ -57,6 +58,7 @@ export default function LiveGrid({ page = false, fade = true, className = "" }) 
     const host = page ? canvas.parentElement.parentElement : canvas.parentElement;
     const g = canvas.getContext("2d");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const touch = window.matchMedia("(hover: none)");
     let width = 0;
     let height = 0;
     let rest = 0; // seconds until the next marker
@@ -172,6 +174,7 @@ export default function LiveGrid({ page = false, fade = true, className = "" }) 
       }
       for (const s of stamps) s.age += seconds;
       stamps = stamps.filter((s) => s.age < look.life);
+      if (look.glow && touch.matches) pointer = [width * (0.5 + 0.34 * Math.sin(now / 2300)), window.innerHeight * (0.47 + 0.16 * Math.sin(now / 3700)) - canvas.getBoundingClientRect().top];
       draw();
       frame = requestAnimationFrame(loop);
     }
