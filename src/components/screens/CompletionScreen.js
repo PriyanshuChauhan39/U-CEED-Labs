@@ -24,15 +24,15 @@ export default function CompletionScreen({ exam, candidateName, paperLabel, onHo
     <div className="flex min-h-0 flex-1 flex-col bg-white">
       <PortalBand title="Examination Summary" />
 
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-5 text-center">
-        <h2 className="text-[20px] font-bold text-zinc-900">
-          {exam.timedOut ? "Time is up — your examination has been submitted" : "Your examination has been submitted"}
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-5 text-center @max-3xl:px-8">
+        <h2 className="text-[20px] font-bold text-zinc-900 text-balance @max-3xl:text-[17px]">
+          {exam.timedOut ? "Time is up! Your examination has been submitted." : "Your examination has been submitted!"}
         </h2>
-        <p className="mt-1 text-[13px] text-zinc-600">
+        <p className="mt-1 text-[13px] text-zinc-600 text-balance @max-3xl:text-[12px]">
           Put your pencil down and review your drawings against each question.
         </p>
 
-        <table className="mt-4 w-full max-w-[380px] border-collapse text-[13px]">
+        <table className="mt-4 w-full max-w-[380px] border-collapse text-[13px] @max-3xl:max-w-[320px] @max-3xl:text-[12px]">
           <tbody>
             {rows.map(([label, value]) => (
               <tr key={label}>

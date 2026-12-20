@@ -1,5 +1,153 @@
 @import "tailwindcss";
 
+/* ─── U/CEED Labs colours ─────────────────────────────────────
+   Black type on near-white. Sun, lilac, lime and pink are for surfaces;
+   each exam owns one: UCEED is lilac, CEED is sun. Blue, orange, green,
+   candy and violet are for drawings, stickers and frames.
+   Use as bg-sun, text-muted or var(--color-sun). */
+@theme {
+  --color-paper: #fcfcfb;
+  --color-ink: #0a0a0a;
+  --color-muted: #2b2b29;
+  --color-soft: #f2f2ef;
+  --color-sun: #ffc531;
+  --color-lilac: #d8dcfd;
+  --color-lime: #d3f06c;
+  --color-pink: #ffd3f1;
+  --color-blue: #2f55ff;
+  --color-orange: #ff6b12;
+  --color-green: #0aa65c;
+  --color-candy: #ff9ae0;
+  --color-violet: #b9a6ff;
+}
+
+/* ─── Sizes: one system for every layout ──────────────────────
+   Three layouts share the same names and only the numbers change, so a new
+   size is set here and nowhere else:
+
+                      desktop    tablet     phone
+                                 < 1216px   < 640px
+   text-h1 … tag      see below  about 80%  about 70%
+   section, below …   space: above a section, under its heading …
+   gutter             the white space left and right of every page
+   cta, cta-lg …      heights of buttons
+   --art              drawings: art-116 is 116px wide × --art
+   --hand             height of handwritten notes
+
+   For the few sizes that belong to one component only, write the desktop
+   size first and then the others: "w-[96px] tablet:w-[80px] phone:w-[64px]".
+   The exam portal keeps its own sizes, like the official screen: its
+   smaller ones for phones and tablets start with "@max-3xl:". */
+@custom-variant tablet (@media (width < 76rem));
+@custom-variant phone (@media (width < 40rem));
+
+@theme {
+  --text-h1: clamp(40px, 3.9vw, 52px);
+  --text-h2: clamp(28px, 2.7vw, 36px);
+  --text-h3: 24px;
+  --text-h4: 18px;
+  --text-intro: 22px;
+  --text-opening: 18px;
+  --text-body: 16px;
+  --text-detail: 14px;
+  --text-tag: 12px;
+  --text-cta-lg: 18px;
+  --text-cta: 16px;
+
+  --spacing-section: 128px;
+  --spacing-first: 64px;
+  --spacing-room: 96px;
+  --spacing-below: 48px;
+  --spacing-bar: 54px;
+  --spacing-cta-lg: 60px;
+  --spacing-cta: 48px;
+  --spacing-cta-sm: 40px;
+  --spacing-cta-xs: 36px;
+  --spacing-gutter: 32px; /* the content is 1016px wide, in the middle */
+}
+:root {
+  --art: 1;
+  --hand: 32px;
+  --fan: 70%;
+}
+@media (width < 76rem) {
+  :root {
+    --text-h1: clamp(30px, 3.9vw, 42px);
+    --text-h2: clamp(23px, 2.7vw, 29px);
+    --text-h3: 20px;
+    --text-h4: 16px;
+    --text-intro: 17px;
+    --text-opening: 16px;
+    --text-body: 15px;
+    --text-detail: 13px;
+    --text-cta-lg: 16px;
+    --text-cta: 15px;
+
+    --spacing-section: 96px;
+    --spacing-first: 48px;
+    --spacing-room: 72px;
+    --spacing-below: 36px;
+    --spacing-bar: 52px;
+    --spacing-cta-lg: 52px;
+    --spacing-cta: 44px;
+    --spacing-cta-xs: 34px;
+    /* 72px at 768, 100px from 1024 up (WRAP is centred from 1080 up) */
+    --spacing-gutter: min(10.6vw - 9px, 100px - max(0px, 50vw - 540px));
+
+    --art: 0.7;
+    --hand: 27px;
+  }
+}
+@media (width < 40rem) {
+  :root {
+    --text-h1: 28px;
+    --text-h2: 21px;
+    --text-h3: 18px;
+    --text-h4: 15px;
+    --text-intro: 16px;
+    --text-opening: 15px;
+    --text-body: 14px;
+    --text-tag: 11px;
+    --text-cta-lg: 15px;
+    --text-cta: 14px;
+
+    --spacing-section: 72px;
+    --spacing-first: 36px;
+    --spacing-room: 52px;
+    --spacing-below: 28px;
+    --spacing-bar: 48px;
+    --spacing-cta-lg: 48px;
+    --spacing-cta: 42px;
+    --spacing-cta-sm: 38px;
+    --spacing-gutter: max(24px, 10.6vw - 9px); /* 32px at 390 */
+
+    --art: 0.6;
+    --hand: 25px;
+  }
+}
+@utility art-* {
+  width: calc(--value(integer) * 1px * var(--art));
+}
+
+/* Satoshi, the website font (free, from fontshare.com, which also
+   hosts the file). One variable file covers every weight. */
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The four markers of the exam's question palette. All have the same
+   number of points, which is what lets one shape turn into another. */
+:root {
+  --shape-square: polygon(5% 50%,5% 40.4%,5% 30.2%,5% 17.3%,5% 5%,9.5% 5%,24% 5%,35.4% 5%,45.3% 5%,50% 5%,54.7% 5%,64.6% 5%,76% 5%,90.5% 5%,95% 5%,95% 17.3%,95% 30%,95% 40.4%,95% 50%,95% 59.6%,95% 69.8%,95% 82.7%,95% 95%,90.5% 95%,76% 95%,64.6% 95%,54.7% 95%,50% 95%,45.3% 95%,35.4% 95%,24% 95%,9.5% 95%,5% 95%,5% 82.7%,5% 70%,5% 59.6%);
+  --shape-down: polygon(0% 50%,0% 39.4%,-0% 28%,0% 13.7%,0% 0%,5% 0%,21.1% -0%,33.8% 0%,44.7% 0%,50% 0%,55.3% 0%,66.2% 0%,78.9% 0%,95% 0%,100% 0%,100% 13.7%,100% 27.7%,100% 39.4%,100% 50%,100% 60.6%,100% 72%,88.9% 78.2%,82.1% 82.1%,79.9% 83.2%,71.8% 87.8%,63.7% 92.3%,55% 97.2%,50% 100%,45% 97.2%,36.3% 92.3%,28.2% 87.8%,20.1% 83.2%,17.9% 82.1%,11.1% 78.2%,0.3% 72.1%,0% 60.6%);
+  --shape-up: polygon(0% 50%,0% 39.4%,-0% 28%,11.1% 21.8%,17.9% 17.9%,20.1% 16.8%,28.2% 12.2%,36.3% 7.7%,45% 2.8%,50% 0%,55% 2.8%,63.7% 7.7%,71.8% 12.2%,79.9% 16.8%,82.1% 17.9%,88.9% 21.8%,99.7% 27.9%,100% 39.4%,100% 50%,100% 60.6%,100% 72%,100% 86.3%,100% 100%,95% 100%,78.9% 100%,66.2% 100%,55.3% 100%,50% 100%,44.7% 100%,33.8% 100%,21.1% 100%,5% 100%,0% 100%,0% 86.3%,0% 72.3%,0% 60.6%);
+  --shape-round: polygon(0% 50%,1.1% 39.6%,4.2% 29.9%,9.5% 20.6%,14.6% 14.6%,16.5% 12.8%,25% 6.7%,34.5% 2.4%,44.8% 0.3%,50% 0%,55.2% 0.3%,65.5% 2.4%,75% 6.7%,83.5% 12.8%,85.4% 14.6%,90.5% 20.6%,95.7% 29.7%,98.9% 39.6%,100% 50%,98.9% 60.4%,95.8% 70.1%,90.5% 79.4%,85.4% 85.4%,83.5% 87.2%,75% 93.3%,65.5% 97.6%,55.2% 99.7%,50% 100%,44.8% 99.7%,34.5% 97.6%,25% 93.3%,16.5% 87.2%,14.6% 85.4%,9.5% 79.4%,4.3% 70.3%,1.1% 60.4%);
+}
+
 body {
   background: #16171a; /* only visible around the illustration on ultra-wide screens */
   color: #1f2328;
@@ -14,12 +162,23 @@ body {
   font-family: "Times New Roman", Times, serif;
 }
 
-/* Website typography (menu + About page). */
-.font-display {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-}
+/* Website typography: Satoshi for everything, plus a serif (Newsreader)
+   for the second half of headlines. See components/site/Heading.js. */
+.font-display,
 .font-body {
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-family: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+}
+/* Satoshi runs light, so 500 is the normal text weight. In the base layer,
+   so classes like font-bold still win. */
+@layer base {
+  .font-body {
+    font-weight: 500;
+  }
+}
+.font-second {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
 }
 
 /* ─── Motion for the About page ───────────────────────────────
@@ -129,5 +288,2707 @@ body {
   .float-soft {
     animation: none;
     transform: rotate(var(--rot, 0deg));
+  }
+}
+
+/* ─── Website motion ──────────────────────────────────────────
+   Scroll-linked effects use `animation-timeline`; a browser without it
+   simply shows the finished state. Nothing moves with "reduce motion".
+
+   .line-up   headline parts slide up from behind a mask
+   .bloom     a section that opens from a pentagon to the full screen
+   .fan       a stack of sheets that spreads out (--i = position)
+*/
+html {
+  scroll-padding-top: 96px;
+}
+/* Touch tablets: the full-screen sections click into place by themselves.
+   With a mouse or trackpad: components/site/SmoothScroll.js
+   Not those of a page Next.js keeps hidden after a click on a link. */
+@media (hover: none) and (min-width: 768px) {
+  html:has([data-screen]:not([style*="display: none"] *)) {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 0;
+  }
+  [data-screen] {
+    scroll-snap-align: start;
+    scroll-margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @keyframes line-up {
+    from {
+      transform: translateY(115%);
+    }
+  }
+  .line-up {
+    animation: line-up 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @supports (animation-timeline: view()) {
+    @keyframes bloom {
+      from {
+        clip-path: polygon(50% 0, 72% 16%, 72% 100%, 28% 100%, 28% 16%);
+      }
+      to {
+        clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 0);
+      }
+    }
+    .bloom {
+      animation: bloom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes fan {
+      from {
+        transform: none;
+      }
+    }
+    .fan > * {
+      animation: fan ease-out both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 48%;
+    }
+  }
+}
+/* Resting position of a fanned sheet: --i runs from -2 to 2. Two stacks
+   next to each other on a tablet fan out less, so they stay apart. */
+@media (48rem <= width < 60rem) {
+  .fan {
+    --fan: 56%;
+  }
+}
+.fan > * {
+  transform: translateX(calc(var(--i) * var(--fan))) translateY(calc(var(--i) * var(--i) * 5%)) rotate(calc(var(--i) * 6deg));
+}
+
+/* ─── Sketches and grid paper ─────────────────────────────────
+   Line drawings and handwriting (components/sketch). A stroke is hidden
+   until its <Sketch> scrolls in, then drawn: --i is its place in the
+   order, --t how long it takes, --d the delay of the whole drawing. */
+.grid-paper {
+  --rule: rgb(10 10 10 / 0.085);
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: calc(50% + 0.5px) 0;
+}
+.grid-paper-dark {
+  --rule: rgb(255 255 255 / 0.1);
+}
+.sk-ping,
+.sk-solved {
+  opacity: 0;
+}
+/* Where the hopping mascot stands before it starts */
+.m-course {
+  transform: translate(-20px, 53px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-solved {
+    opacity: 1;
+  }
+  .m-course {
+    transform: translate(380px, -34px);
+  }
+}
+/* A feature of the slider on its way out (home/FeatureTabs.js) */
+.feature.is-leaving {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pen-line,
+  .pen-tint {
+    opacity: 0;
+  }
+  .pen-line {
+    stroke-dasharray: 1.02;
+    stroke-dashoffset: 1.02;
+  }
+  .is-drawn .pen-line {
+    animation: pen-line var(--t, 480ms) cubic-bezier(0.5, 0.1, 0.3, 1) forwards;
+    animation-delay: calc(var(--d, 0ms) + var(--i) * 130ms);
+  }
+  .is-drawn .pen-note .pen-line {
+    animation-delay: calc(var(--d, 0ms) + var(--i) * var(--step, 75ms));
+  }
+  .is-drawn .pen-tint {
+    animation: pen-tint 0.6s ease forwards;
+    animation-delay: calc(var(--d, 0ms) + var(--i) * 130ms);
+  }
+  @keyframes pen-line {
+    0% {
+      opacity: 0;
+    }
+    1%,
+    100% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pen-tint {
+    to {
+      opacity: 1;
+    }
+  }
+  /* Line boil: three slightly different wobbles, shown one after another
+     (the filters are in components/sketch/BoilFilters.js). */
+  @keyframes boil {
+    0% {
+      filter: url(#boil-1);
+    }
+    33.34% {
+      filter: url(#boil-2);
+    }
+    66.67% {
+      filter: url(#boil-3);
+    }
+  }
+  .sketch svg,
+  .boil {
+    animation: boil 0.96s step-end infinite;
+  }
+  .is-paused,
+  .is-paused * {
+    animation-play-state: paused !important;
+  }
+  /* Each drawing's own movement */
+  .sk-compass {
+    transform-origin: 85px 92px;
+  }
+  .is-drawn .sk-compass {
+    animation: sk-turn 1.9s cubic-bezier(0.5, 0.1, 0.3, 1) calc(var(--d, 0ms) + 520ms) both;
+  }
+  @keyframes sk-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .sk-tick {
+    transform-origin: 55px 73px;
+  }
+  .is-drawn .sk-tick {
+    animation: sk-turn 30s steps(30) calc(var(--d, 0ms) + 1.4s) infinite;
+  }
+  .sk-rock {
+    transform-origin: 86px 96px;
+  }
+  .is-drawn .sk-rock {
+    animation: sk-rock 4.5s ease-in-out 1.6s infinite;
+  }
+  @keyframes sk-rock {
+    25% {
+      transform: rotate(-4deg) translateY(1px);
+    }
+    75% {
+      transform: rotate(4deg) translateY(-2px);
+    }
+  }
+  .is-drawn .sk-wave {
+    animation: sk-wave 4.5s ease-in-out infinite;
+  }
+  @keyframes sk-wave {
+    50% {
+      transform: translateX(-9px);
+    }
+  }
+  .sk-arm {
+    transform-origin: 90px 92px;
+    transform: rotate(-30deg);
+  }
+  .is-drawn .sk-arm {
+    animation: sk-arm 1.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d, 0ms) + 1.4s) both;
+  }
+  @keyframes sk-arm {
+    from {
+      transform: none;
+    }
+  }
+  .is-drawn .sk-rays {
+    animation: sk-rays 2.4s step-end calc(var(--d, 0ms) + 2s) infinite;
+  }
+  @keyframes sk-rays {
+    50% {
+      opacity: 0;
+    }
+    62% {
+      opacity: 1;
+    }
+    72% {
+      opacity: 0;
+    }
+    80% {
+      opacity: 1;
+    }
+  }
+  .sk-nod {
+    transform-origin: 65px 100px;
+  }
+  .is-drawn .sk-rub {
+    animation: sk-rub 1.1s ease-in-out calc(var(--d, 0ms) + 1.1s) infinite;
+  }
+  @keyframes sk-rub {
+    50% {
+      transform: translate(13px, -6px);
+    }
+  }
+  .is-drawn .sk-nod {
+    animation: sk-rock 5s ease-in-out infinite;
+  }
+  .is-drawn .sk-write {
+    animation: sk-write 3.6s ease-in-out calc(var(--d, 0ms) + 1.8s) infinite;
+  }
+  @keyframes sk-write {
+    0%,
+    60%,
+    100% {
+      transform: none;
+    }
+    12%,
+    36% {
+      transform: translate(-16px, 3px);
+    }
+    24%,
+    48% {
+      transform: translate(3px, -1px);
+    }
+  }
+  /* The feature slider (sketch/featureArt.js). Each scene lasts --scene
+     (SECONDS in home/FeatureTabs.js); its end fades it out.
+       interface   three pokes of 2s, from 1.1s
+       questions   writes the line twice, done at 7s
+       timer       runs, then sprints away at 86%
+       navigation  one round over the markers, done at 7.1s, then stands */
+  .m-enter {
+    opacity: 0; /* never seen before it pops in */
+  }
+  .is-drawn .scene-play {
+    animation: scene-play var(--scene) linear forwards;
+  }
+  /* Only counts the time */
+  @keyframes scene-play {
+    to {
+      order: 0;
+    }
+  }
+  .is-drawn .scene-play .m-sprint {
+    animation: m-sprint 7.6s both;
+  }
+  .m-sprint [data-move="run"] {
+    --step: 0.66s;
+  }
+  @keyframes m-sprint {
+    0%,
+    82% {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: ease-in-out;
+    }
+    86% {
+      opacity: 1;
+      transform: translateX(-14px);
+      animation-timing-function: ease-in;
+    }
+    95%,
+    100% {
+      opacity: 0;
+      transform: translateX(120px);
+    }
+  }
+  .is-drawn .m-enter {
+    opacity: 1;
+    animation: m-enter 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.35s both;
+    transform-origin: 400px 320px;
+  }
+  @keyframes m-enter {
+    from {
+      opacity: 0;
+      transform: translateY(26px) scale(0.86);
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  /* In step with the poke of the mascot ("m-poke") */
+  .is-drawn .sk-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sk-ping 2s ease-out 1.1s infinite;
+  }
+  @keyframes sk-ping {
+    0%,
+    18% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    22% {
+      opacity: 1;
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+  }
+  .sk-rocker {
+    transform-origin: 130px 226px;
+  }
+  .is-drawn .sk-rocker {
+    animation: sk-rock 2.33s ease-in-out 1.4s infinite;
+  }
+  .is-drawn .sk-rewrite {
+    /* 1.9 rounds: the second line stays */
+    animation: sk-rewrite 3.6s ease-in-out 1.4s 1.9 both;
+  }
+  @keyframes sk-rewrite {
+    0% {
+      opacity: 1;
+    }
+    55%,
+    90% {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: 0;
+    }
+  }
+  .is-drawn .sk-hand {
+    animation: sk-turn 6s linear infinite;
+  }
+  .is-drawn .sk-road {
+    animation: sk-road 1s linear infinite;
+  }
+  @keyframes sk-road {
+    to {
+      transform: translateX(-90px);
+    }
+  }
+  .is-drawn .sk-dash {
+    animation: sk-dash 0.9s ease-in-out infinite;
+  }
+  @keyframes sk-dash {
+    50% {
+      transform: translateX(-16px);
+    }
+  }
+  .is-drawn .sk-flow path {
+    animation:
+      pen-tint 0.6s ease calc(var(--i) * 130ms) forwards,
+      sk-flow 0.9s linear infinite;
+  }
+  @keyframes sk-flow {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
+  /* The course over the question markers: where the mascot is (m-course),
+     what its arms and legs do on the way (m-hop-…), and the last question
+     turning green. One clock for all. */
+  .is-drawn .m-course,
+  .is-drawn .m-course .m-arm,
+  .is-drawn .m-course .m-leg,
+  .is-drawn .m-course .m-all,
+  .is-drawn .sk-solved {
+    animation-duration: 7.6s;
+    animation-delay: 0.6s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+  }
+  .is-drawn .m-course {
+    animation-name: m-course;
+  }
+  .is-drawn .m-course .m-arm-l {
+    --up: 100deg;
+    animation-name: m-hop-limb;
+  }
+  .is-drawn .m-course .m-arm-r {
+    --up: -100deg;
+    animation-name: m-hop-limb;
+  }
+  .is-drawn .m-course .m-leg-l {
+    --up: 34deg;
+    animation-name: m-hop-limb;
+  }
+  .is-drawn .m-course .m-leg-r {
+    --up: -34deg;
+    animation-name: m-hop-limb;
+  }
+  .is-drawn .m-course .m-all {
+    transform-origin: 134px 266px;
+    animation-name: m-hop-squash;
+  }
+  .is-drawn .sk-solved {
+    animation-name: sk-solved;
+  }
+  @keyframes m-course {
+    0%,
+    10% {
+      transform: translate(-20px, 53px);
+      animation-timing-function: cubic-bezier(0.3, 0.4, 0.6, 1);
+    }
+    15% {
+      transform: translate(46px, -42px);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+    }
+    20%,
+    31% {
+      transform: translate(111px, 1px);
+      animation-timing-function: cubic-bezier(0.3, 0.4, 0.6, 1);
+    }
+    36% {
+      transform: translate(178px, -58px);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+    }
+    41%,
+    52% {
+      transform: translate(244px, 24px);
+      animation-timing-function: cubic-bezier(0.3, 0.4, 0.6, 1);
+    }
+    57.5% {
+      transform: translate(312px, -84px);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+    }
+    63%,
+    100% {
+      transform: translate(380px, -34px);
+    }
+  }
+  @keyframes m-hop-limb {
+    0%,
+    9%,
+    20%,
+    30%,
+    41%,
+    51%,
+    86%,
+    100% {
+      transform: none;
+    }
+    14%,
+    35%,
+    57%,
+    68%,
+    80% {
+      transform: rotate(var(--up));
+    }
+    63% {
+      transform: rotate(calc(var(--up) * 0.3));
+    }
+  }
+  @keyframes m-hop-squash {
+    0%,
+    6%,
+    12%,
+    18%,
+    24%,
+    28%,
+    33%,
+    39%,
+    45%,
+    49%,
+    55%,
+    61%,
+    67%,
+    100% {
+      transform: none;
+    }
+    9.5%,
+    20.5%,
+    30.5%,
+    41.5%,
+    51.5%,
+    63.5% {
+      transform: scale(1.06, 0.9);
+    }
+  }
+  @keyframes sk-solved {
+    0%,
+    62% {
+      opacity: 0;
+    }
+    65%,
+    100% {
+      opacity: 1;
+    }
+  }
+  .is-drawn .sk-plane {
+    animation: sk-plane 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both, sk-hover 4s ease-in-out 2.4s infinite;
+  }
+  @keyframes sk-plane {
+    from {
+      transform: translate(-150px, 70px) rotate(14deg) scale(0.6);
+    }
+  }
+  @keyframes sk-hover {
+    50% {
+      transform: translate(4px, -6px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-arm {
+    transform-origin: 90px 92px;
+    transform: rotate(-30deg);
+  }
+}
+
+/* ─── Mascot ──────────────────────────────────────────────────
+   Movements of components/mascot/Mascot.js. A pose picks one by its
+   data-move; every joint turns around its own 0,0. */
+@media (prefers-reduced-motion: no-preference) {
+  .m-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m-blink 4.4s linear infinite;
+  }
+  @keyframes m-blink {
+    0%,
+    93%,
+    100% {
+      transform: none;
+    }
+    96.5% {
+      transform: scaleY(0.08);
+    }
+  }
+  [data-move="still"] * {
+    animation: none !important;
+  }
+  /* Breathing, for every pose that stands */
+  .m-body {
+    transform-origin: 134px 205px;
+    animation: m-breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes m-breathe {
+    50% {
+      transform: translateY(1.6px) scaleY(0.988);
+    }
+  }
+  [data-move="wave"] .m-fore-r {
+    animation: m-wave 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes m-wave {
+    from {
+      transform: rotate(-22deg);
+    }
+    to {
+      transform: rotate(20deg);
+    }
+  }
+  /* A poke along the arm */
+  [data-move="point"] .m-arm-r {
+    animation: m-poke 1.5s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+  }
+  [data-move="tap"] .m-arm-l {
+    animation: m-poke 2s cubic-bezier(0.4, 0, 0.3, 1) 1.1s infinite;
+  }
+  @keyframes m-poke {
+    0%,
+    45%,
+    100% {
+      transform: none;
+    }
+    20% {
+      transform: translateX(6px);
+    }
+  }
+  [data-move="draw"] .m-arm-l {
+    animation: m-draw 1.5s ease-in-out 1s 4 alternate both;
+  }
+  @keyframes m-draw {
+    0% {
+      transform: rotate(-5deg);
+    }
+    40% {
+      transform: rotate(4deg) translateX(-3px);
+    }
+    100% {
+      transform: rotate(-2deg) translateX(3px);
+    }
+  }
+  /* Walking and running: the same cycle, half a step apart */
+  [data-move="walk"] {
+    --step: 0.95s;
+    --swing: 22deg;
+    --bend: 42deg;
+  }
+  [data-move="shove"] {
+    --step: 0.7s;
+    --swing: 26deg;
+    --bend: 50deg;
+  }
+  [data-move="run"] {
+    --step: 0.56s;
+    --swing: 40deg;
+    --bend: 88deg;
+  }
+  :is([data-move="walk"], [data-move="run"], [data-move="shove"]) .m-leg {
+    animation: m-thigh var(--step) ease-in-out infinite;
+  }
+  :is([data-move="walk"], [data-move="run"], [data-move="shove"]) .m-shin {
+    animation: m-shin var(--step) ease-in-out infinite;
+  }
+  :is([data-move="walk"], [data-move="run"]) .m-arm {
+    animation: m-swing var(--step) ease-in-out infinite;
+  }
+  :is([data-move="walk"], [data-move="run"], [data-move="shove"]) :is(.m-leg-r, .m-shin-r, .m-arm-l) {
+    animation-delay: calc(var(--step) / -2);
+  }
+  :is([data-move="walk"], [data-move="run"]) .m-body {
+    animation: m-bounce calc(var(--step) / 2) ease-in-out infinite alternate;
+  }
+  @keyframes m-thigh {
+    0%,
+    100% {
+      transform: rotate(calc(var(--swing) * -1));
+    }
+    50% {
+      transform: rotate(var(--swing));
+    }
+  }
+  @keyframes m-shin {
+    0%,
+    100% {
+      transform: rotate(6deg);
+    }
+    50% {
+      transform: rotate(calc(var(--bend) * 0.5));
+    }
+    75% {
+      transform: rotate(var(--bend));
+    }
+  }
+  @keyframes m-swing {
+    0%,
+    100% {
+      transform: rotate(calc(var(--swing) * 0.5));
+    }
+    50% {
+      transform: rotate(calc(var(--swing) * -0.5));
+    }
+  }
+  @keyframes m-bounce {
+    to {
+      transform: translateY(-5px);
+    }
+  }
+  [data-move="jump"] .m-all {
+    transform-origin: 134px 266px;
+    animation: m-jump 1.3s infinite;
+  }
+  @keyframes m-jump {
+    0%,
+    100% {
+      transform: scale(1.05, 0.93);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    42% {
+      transform: translateY(-46px) scale(0.98, 1.03);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    82% {
+      transform: none;
+    }
+  }
+}
+
+/* ─── Footer ──────────────────────────────────────────────────
+   Behind the footer letters (components/site/FooterLetters.js) the grid
+   slides slowly and a few small shapes drift about. */
+.footer-piece {
+  transform-origin: center;
+  will-change: transform;
+}
+/* Only the drawn shape can be picked up, not the box around it */
+.footer-piece {
+  pointer-events: none;
+
+  svg > * {
+    pointer-events: auto;
+    cursor: grab;
+  }
+  &:is(a) svg > * {
+    cursor: pointer;
+  }
+  &:active svg > * {
+    cursor: grabbing;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-grid {
+    inset: -32px 0 0 -32px;
+    animation: footer-grid 9s linear infinite;
+  }
+  @keyframes footer-grid {
+    to {
+      transform: translate(32px, 32px);
+    }
+  }
+  .footer-floater {
+    animation: footer-floater 20s ease-in-out infinite;
+  }
+  @keyframes footer-floater {
+    25% {
+      transform: translate(46px, -34px) rotate(80deg);
+    }
+    50% {
+      transform: translate(12px, -70px) rotate(170deg);
+    }
+    75% {
+      transform: translate(-40px, -22px) rotate(260deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* ─── Getting ready ───────────────────────────────────────────
+   The sheet between choosing a paper and signing in: rises from the
+   bottom, later lifts away to show the exam hall (components/getready). */
+.ready-sheet {
+  animation: ready-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ready-sheet.is-closing {
+  pointer-events: none;
+  animation: ready-close 0.4s cubic-bezier(0.6, 0, 0.7, 0.3) both;
+}
+@keyframes ready-close {
+  to {
+    transform: translateY(100%);
+  }
+}
+.ready-sheet.is-lifting {
+  border-radius: 0 0 40px 40px;
+  animation: ready-out 0.75s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+/* The loading bar moves on every 100ms; this joins the steps up. */
+.ready-step {
+  transition:
+    left 0.1s linear,
+    margin-left 0.1s linear,
+    transform 0.1s linear,
+    clip-path 0.1s linear;
+}
+.ready-grow {
+  transition: scale 0.1s linear;
+}
+/* Chilka: the pencil's tip is at this point of the drawing, and always at
+   the end of the line. */
+.ready-chilka {
+  --tip-x: 103.5%;
+  --tip-y: 92%;
+  width: 58px;
+  transform: translate(calc(var(--tip-x) * -1), calc(var(--tip-y) * -1));
+
+  @media (width >= 40rem) {
+    width: 100px;
+
+    @media (width < 76rem) {
+      width: 80px;
+    }
+  }
+  @media (height <= 480px) {
+    width: 58px;
+  }
+}
+/* How fast these run is set in RulerProgress.js. */
+@media (prefers-reduced-motion: no-preference) {
+  .ready-dots span {
+    animation: ready-dots 1.2s step-end infinite;
+  }
+  .ready-dots span:nth-child(2) {
+    animation-name: ready-dots-2;
+  }
+  .ready-dots span:nth-child(3) {
+    animation-name: ready-dots-3;
+  }
+  @keyframes ready-dots {
+    from {
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+  }
+  @keyframes ready-dots-2 {
+    from {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes ready-dots-3 {
+    from {
+      opacity: 0;
+    }
+    75% {
+      opacity: 1;
+    }
+  }
+  .ready-chilka .m-hand-r {
+    animation: ready-pencil 0.42s ease-in-out infinite alternate;
+  }
+  @keyframes ready-pencil {
+    from {
+      transform: rotate(-1.6deg);
+    }
+    to {
+      transform: rotate(2deg);
+    }
+  }
+  .ready-chilka .m-arm-l {
+    animation: m-swing 0.7s ease-in-out infinite;
+  }
+  /* At 100% (Finale.js) */
+  .ready-ruler.is-done {
+    animation: ready-sink 0.6s 0.15s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+  }
+  @keyframes ready-sink {
+    15% {
+      transform: translateY(-6px);
+    }
+    100% {
+      transform: translateY(50vh) rotate(2.5deg);
+      opacity: 0;
+    }
+  }
+  .finale-chilka {
+    transform-origin: 50% 92%;
+  }
+  .finale-chilka[data-act="cheer"] {
+    animation: finale-cheer 1.05s;
+  }
+  @keyframes finale-cheer {
+    0% {
+      transform: scale(1.12, 0.84);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    34% {
+      transform: translateY(-30px) scale(0.97, 1.04);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    62% {
+      transform: scale(1.06, 0.93);
+      animation-timing-function: ease-out;
+    }
+    80% {
+      transform: none;
+    }
+  }
+  .finale-chilka[data-act="go"] {
+    transform: translateX(calc(50vw + 100%));
+    transition: transform 0.8s cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  .ready-whoosh {
+    animation: ready-whoosh 0.5s ease-in-out infinite alternate;
+  }
+  @keyframes ready-whoosh {
+    to {
+      transform: translateX(-16px);
+      opacity: 0.55;
+    }
+  }
+}
+@keyframes ready-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes ready-out {
+  to {
+    transform: translateY(-101%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ready-sheet {
+    animation: none;
+  }
+  .ready-ruler.is-done {
+    visibility: hidden;
+  }
+  .ready-sheet:is(.is-lifting, .is-closing) {
+    opacity: 0;
+    animation: none;
+    transition: opacity 0.4s;
+  }
+}
+
+/* ─── Exam pop-ups (components/exam/Dialog.js) ─────────────── */
+.exam-dialog::backdrop {
+  background: rgb(10 10 10 / 0.72);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exam-dialog {
+    animation: dialog-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .exam-dialog::backdrop {
+    animation: dialog-fade 0.3s ease;
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
+  @keyframes dialog-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  /* The clock rings in bursts, and the mascot shivers with it */
+  .alarm-second {
+    transition: transform 0.16s cubic-bezier(0.3, 2.2, 0.5, 1);
+  }
+  .alarm,
+  [data-move="worry"] .m-all {
+    animation: alarm-shake 2.4s linear infinite;
+  }
+  .alarm {
+    transform-origin: 269px 172px;
+  }
+  [data-move="worry"] .m-all {
+    --shake: 0.8deg;
+    transform-origin: 134px 266px;
+    animation-delay: 0.15s;
+  }
+  @keyframes alarm-shake {
+    0%,
+    34%,
+    100% {
+      transform: none;
+    }
+    4%,
+    12%,
+    20%,
+    28% {
+      transform: rotate(calc(var(--shake, 1.8deg) * -1));
+    }
+    8%,
+    16%,
+    24%,
+    32% {
+      transform: rotate(var(--shake, 1.8deg));
+    }
+  }
+  .alarm-noise {
+    animation: alarm-noise 2.4s linear infinite;
+  }
+  @keyframes alarm-noise {
+    0%,
+    34% {
+      opacity: 1;
+    }
+    42%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .m-sweat {
+    animation: m-sweat 2.4s ease-in infinite;
+  }
+  @keyframes m-sweat {
+    0%,
+    20% {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    35%,
+    65% {
+      opacity: 1;
+      transform: none;
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+  .fix-mark {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: fix-mark 2.4s ease-in-out infinite;
+  }
+  @keyframes fix-mark {
+    0%,
+    40%,
+    100% {
+      transform: rotate(-5deg);
+    }
+    50%,
+    90% {
+      transform: rotate(6deg);
+    }
+  }
+}
+
+/* ─── Stickers (components/stickers/Sticker.js) ───────────────
+   Small movements printed "on" the sticker. */
+@media (prefers-reduced-motion: no-preference) {
+  .stk-turn {
+    animation: stk-turn 26s linear infinite;
+  }
+  .stk-beat {
+    animation: stk-beat 2.6s ease-in-out infinite;
+  }
+  .stk-fly {
+    animation: stk-fly 3.6s ease-in-out infinite;
+  }
+  .stk-look {
+    animation: stk-look 5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+  .stk-blink {
+    animation: stk-blink 5s linear infinite;
+  }
+  .stk-caret {
+    animation: stk-caret 1.1s steps(1) infinite;
+  }
+  .stk-paused * {
+    animation-play-state: paused;
+  }
+}
+@keyframes stk-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes stk-beat {
+  0%, 55%, 100% {
+    scale: 1;
+  }
+  65% {
+    scale: 1.14;
+  }
+  78% {
+    scale: 0.97;
+  }
+}
+@keyframes stk-fly {
+  50% {
+    translate: 7px -4px;
+  }
+}
+@keyframes stk-look {
+  0%, 20%, 100% {
+    translate: -6px 0;
+  }
+  30%, 55% {
+    translate: 6px -3px;
+  }
+  65%, 85% {
+    translate: 0 8px;
+  }
+}
+@keyframes stk-blink {
+  0%, 58%, 62%, 100% {
+    scale: 1 1;
+  }
+  60% {
+    scale: 1 0.1;
+  }
+}
+@keyframes stk-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ─── Social stickers (components/resources/SocialStickers.js) ─ */
+.sticker-board {
+  aspect-ratio: 343 / 480;
+
+  > li {
+    position: absolute;
+    left: var(--px);
+    top: var(--py);
+    width: var(--pw);
+    translate: -50% -50%;
+    rotate: var(--tilt);
+    pointer-events: none; /* only the sticker itself, not its box */
+  }
+  > li:is(:hover, :focus-within) {
+    z-index: 1;
+  }
+  .sticker > * {
+    pointer-events: auto;
+  }
+  /* They are slapped on, one after the other */
+  .reveal {
+    transform: scale(1.5) rotate(10deg);
+    transition:
+      opacity 0.15s linear var(--d),
+      transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) var(--d);
+  }
+  .reveal.is-visible {
+    transform: none;
+  }
+}
+@media (width >= 48rem) {
+  .sticker-board {
+    aspect-ratio: 960 / 440;
+
+    > li {
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-link {
+    transition: 0.5s cubic-bezier(0.25, 2.1, 0.45, 1);
+    transition-property: rotate, scale;
+  }
+  .sticker-link:is(:hover, :focus-visible) {
+    rotate: calc(var(--tilt) * -1.4);
+    scale: 1.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker-board .reveal {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ─── Session tickets (components/resources/SessionCard.js) ────
+   Everything is really cut out of the paper, with masks: bites along the
+   outer edge, a notch on each side of the tear line, and a row of holes,
+   half of each on either piece.
+   --out / --tear: where the outer edge and the tear line are. */
+.ticket {
+  rotate: var(--tilt);
+}
+.ticket-main,
+.ticket-stub {
+  mask:
+    radial-gradient(circle 4px at 50% var(--out), transparent 94%, black) 0 0 / 14px 100% round,
+    radial-gradient(circle 1.75px at 50% var(--tear), transparent 90%, black) 0 0 / 8px 100% round,
+    radial-gradient(circle 8px at 0 var(--tear), transparent 97%, black),
+    radial-gradient(circle 8px at 100% var(--tear), transparent 97%, black);
+  mask-composite: intersect;
+}
+.ticket-main {
+  --out: 0%;
+  --tear: 100%;
+}
+.ticket-stub {
+  --out: 100%;
+  --tear: 0%;
+  transform-origin: 0 0;
+}
+@media (hover: hover) {
+  /* Small places in the row; an open ticket grows over its neighbours, so
+     the page never moves. */
+  .ticket-row {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 205px;
+    gap: 12px 16px;
+
+    > li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 232px;
+
+      @media (width < 76rem) {
+        height: 176px;
+      }
+    }
+    > li:is(:hover, :focus-within) {
+      z-index: 1;
+    }
+  }
+  @media (width >= 45rem) {
+    .ticket-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 660px;
+    }
+  }
+  .ticket {
+    flex: none;
+    width: 250px;
+    height: auto;
+    scale: 0.8;
+
+    @media (width < 76rem) {
+      width: 206px;
+    }
+  }
+  .ticket-title {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.3em;
+  }
+  .ticket-text {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .ticket:is(:hover, :focus-visible) {
+    rotate: 0deg;
+    scale: 0.9;
+
+    .ticket-text {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .ticket-stub {
+      rotate: 1.5deg;
+      translate: 0 3px;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ticket,
+  .ticket-stub {
+    transition: 0.3s ease-out;
+    transition-property: rotate, scale, translate;
+  }
+  .ticket-text {
+    transition:
+      grid-template-rows 0.35s ease-out,
+      opacity 0.2s ease-out;
+  }
+  /* Opening bounces, closing does not */
+  .ticket:is(:hover, :focus-visible) {
+    transition: 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+    transition-property: rotate, scale;
+
+    .ticket-stub {
+      transition: 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.05s;
+      transition-property: rotate, translate;
+    }
+  }
+}
+
+/* ─── Paper cards ─────────────────────────────────────────────
+   Hover on /papers. Each card brings its own numbers (MOVES in
+   components/papers/PaperCard.js): --turn and --lift for the card, --lean
+   for its pencils. The buttons slide out softly, the same on every card.
+   Without a mouse the buttons are always there. */
+.paper-card,
+.paper-pencil {
+  transition:
+    rotate 0.4s cubic-bezier(0.34, 1.5, 0.64, 1),
+    translate 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.paper-pencil {
+  rotate: var(--lean);
+  transform-origin: 50% 100%;
+  translate: 0 70px;
+}
+.paper-actions {
+  transition:
+    translate 0.35s cubic-bezier(0.3, 1.25, 0.5, 1),
+    opacity 0.2s ease-out;
+}
+@media (hover: hover) {
+  .paper-actions {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  .paper-card:is(:hover, :focus-within) {
+    rotate: var(--turn);
+    translate: 0 var(--lift);
+    z-index: 1;
+
+    .paper-pencil {
+      translate: 0 0;
+    }
+    .paper-pencil + .paper-pencil {
+      transition-delay: 0.06s;
+    }
+    .paper-actions {
+      opacity: 1;
+      translate: 0 0;
+      transition-delay: 0.06s;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .paper-sway:is(:hover, :focus-within) {
+    animation: paper-sway 0.8s ease-in-out;
+  }
+  @keyframes paper-sway {
+    0% {
+      rotate: 0deg;
+    }
+    25% {
+      rotate: calc(var(--turn) * 2.6);
+    }
+    55% {
+      rotate: calc(var(--turn) * -1.5);
+    }
+    80% {
+      rotate: calc(var(--turn) * 1.5);
+    }
+    100% {
+      rotate: var(--turn);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-card,
+  .paper-pencil,
+  .paper-actions {
+    transition: none;
+  }
+}
+
+/* ─── Exam logos ──────────────────────────────────────────────
+   Selecting an examination (start/ChoosePaper.js) makes the last two digits
+   of its logo hop, one just after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  [aria-pressed="true"] .logo-nudge {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: logo-nudge 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  [aria-pressed="true"] .logo-nudge + .logo-nudge,
+  [aria-pressed="true"] g + .logo-nudge {
+    animation-delay: 0.09s;
+  }
+  @keyframes logo-nudge {
+    30% {
+      transform: translateY(-9%) rotate(5deg);
+    }
+    62% {
+      transform: translateY(1%) rotate(-2.5deg);
+    }
+    82% {
+      transform: rotate(1deg);
+    }
+  }
+}
+
+/* ─── All set ─────────────────────────────────────────────────
+   The moment "Appear for the exam" unlocks (components/start/AppearButton.js):
+   the fill arrives first (0.4s), then one hop, a puff of shapes and pen
+   strokes that fade again, about two seconds in all. From then on only the
+   chevron moves: two nudges, a pause of 1.5s, and again. */
+.cheer-piece,
+.cheer-strokes {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cheer-piece {
+    animation: cheer-piece 1.05s cubic-bezier(0.12, 0.8, 0.3, 1) 0.38s both;
+  }
+  @keyframes cheer-piece {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3);
+    }
+    12%,
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r));
+    }
+  }
+  .cheer-hop {
+    animation: cheer-hop 0.55s cubic-bezier(0.3, 0.7, 0.3, 1) 0.32s;
+  }
+  @keyframes cheer-hop {
+    35% {
+      transform: translateY(-4px) scale(1.045);
+    }
+    70% {
+      transform: translateY(1px) scale(0.99);
+    }
+  }
+  .cheer-strokes {
+    animation: cheer-strokes 2.1s linear;
+  }
+  @keyframes cheer-strokes {
+    0%,
+    75% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .cheer-nudge {
+    animation: cheer-nudge 2.5s ease-in-out 0.95s infinite;
+  }
+  @keyframes cheer-nudge {
+    0%,
+    20%,
+    40%,
+    100% {
+      transform: none;
+    }
+    10%,
+    30% {
+      transform: translateX(4px);
+    }
+  }
+}
+
+/* ─── Exam boxes ──────────────────────────────────────────────
+   The pattern behind each exam logo: rising arrows (UCEED) or rising
+   peaks (CEED), clear in the middle and always moving up one tile. */
+.rising {
+  position: absolute;
+  inset: -76px 0 0; /* up to the top of the sheet */
+  z-index: -1;
+  overflow: hidden;
+  /* Only at the sides, fading out towards the facts below */
+  -webkit-mask-image: linear-gradient(to right, #000, transparent 21%, transparent 79%, #000), linear-gradient(to top, transparent, #000 45%);
+  mask-image: linear-gradient(to right, #000, transparent 21%, transparent 79%, #000), linear-gradient(to top, transparent, #000 45%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.rising::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -56px;
+  background-position: center top;
+}
+.rising-arrows::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='56' fill='none' stroke='%23782a90' stroke-opacity='.5' stroke-width='4.5'%3E%3Cpath d='M12 24V4M4 13l8-8 8 8M36 52V32M28 41l8-8 8 8'/%3E%3C/svg%3E");
+}
+.rising-peaks::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='56' fill='none' stroke-width='5'%3E%3Cpath stroke='%23e01a22' stroke-opacity='.6' d='M5 25L17 5l7 13'/%3E%3Cpath stroke='%230066b3' stroke-opacity='.8' d='M35 53l12-20 7 13'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rising::before {
+    animation: rising 7s linear infinite;
+  }
+  @keyframes rising {
+    to {
+      transform: translateY(-56px);
+    }
+  }
+}
+
+/* ─── Exam papers (components/home/ExamStationery.js) ─────────
+   The spiral is one drawn loop, repeated. On hover the sheet underneath
+   slides out a little further. */
+.exam-rings {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 62'%3E%3Ccircle cx='17' cy='51' r='6.500' fill='%230a0a0a'/%3E%3Crect x='13' y='3' width='8' height='49' rx='4' fill='%23fcfcfb' stroke='%230a0a0a' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 34px 62px round;
+}
+.exam-under {
+  rotate: var(--lean);
+  transition: rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .exam-paper:hover {
+    .exam-under {
+      rotate: calc(var(--lean) * 2);
+    }
+  }
+  /* Undecided: glances from one paper to the other, then leans */
+  .exam-mascot {
+    .m-all {
+      transform-origin: 134px 266px;
+      transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+    [data-part="eyes"] {
+      animation: m-undecided 5s ease-in-out infinite;
+    }
+  }
+  .exam-desk:has(.exam-paper:nth-child(1):hover) .exam-mascot {
+    .m-all {
+      transform: rotate(-4deg);
+    }
+    [data-part="eyes"] {
+      animation: none;
+      transform: translate(-4px, -1px);
+    }
+    .m-fore-l {
+      animation: m-wave 0.5s ease-in-out infinite alternate;
+    }
+  }
+  .exam-desk:has(.exam-paper:nth-child(2):hover) .exam-mascot {
+    .m-all {
+      transform: rotate(4deg);
+    }
+    [data-part="eyes"] {
+      animation: none;
+      transform: translate(4px, -1px);
+    }
+    .m-fore-r {
+      animation: m-wave 0.5s ease-in-out infinite alternate;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes m-undecided {
+    0%,
+    40%,
+    100% {
+      transform: translate(-4px, -1px);
+    }
+    50%,
+    90% {
+      transform: translate(4px, -1px);
+    }
+  }
+}
+
+/* ─── Persona cards (components/about/PersonaCard.js) ────────
+   Under the pointer a card lifts a little and its portrait moves. The
+   pointer is tracked on the list item, which never moves, so nothing
+   flickers. */
+@media (hover: hover) {
+  .persona-row > li:hover .persona {
+    transform: translateY(-4px);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .persona {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .persona-row > li:hover .persona-move,
+  .resource-card:hover .art-move {
+    animation: persona-move 1.1s ease-in-out infinite;
+  }
+  @keyframes persona-move {
+    30% {
+      transform: translateY(-3px) rotate(-3deg);
+    }
+    70% {
+      transform: translateY(0) rotate(3deg);
+    }
+  }
+}
+
+/* ─── Resource cards (components/resources/ResourceCard.js) ──
+   They move like the persona cards. */
+.art-move {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .resource-card {
+    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover {
+      translate: 0 -6px;
+    }
+  }
+}
+
+/* ─── The creator's ID card (components/about/CreatorCard.js) ─
+   It hangs from its strap and sways without end. Under the pointer it
+   gets a push as well, and the star turns. Beside the text (1024px and up),
+   the card alone is level with it: its strap (99px) hangs above and takes
+   no space. */
+.id-hang {
+  transform-origin: 50% 0;
+}
+@media (min-width: 1024px) {
+  .id-hang {
+    margin-top: -99px;
+  }
+}
+.id-hang {
+  zoom: 1.12;
+
+  @media (width < 76rem) {
+    zoom: 0.84;
+  }
+}
+.creator-card {
+  transform-origin: 50% 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .id-hang {
+    animation: id-hang 5.6s ease-in-out infinite alternate;
+  }
+  @keyframes id-hang {
+    from {
+      transform: rotate(-1.7deg);
+    }
+    to {
+      transform: rotate(1.7deg);
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .creator-card.is-swinging {
+    animation: lanyard-push 2.2s ease-in-out;
+  }
+  @keyframes lanyard-push {
+    18% {
+      transform: rotate(3deg);
+    }
+    42% {
+      transform: rotate(-2.2deg);
+    }
+    64% {
+      transform: rotate(1.2deg);
+    }
+    84% {
+      transform: rotate(-0.5deg);
+    }
+  }
+  .creator-star {
+    transition: rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .creator-card:hover .creator-star {
+    rotate: 30deg;
+  }
+}
+
+/* The clock in the About page's drawn sum (components/about/Recipe.js) */
+.recipe-hand {
+  transform-origin: 85px 88px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-drawn .recipe-hand {
+    animation: recipe-hand 60s steps(60) infinite;
+  }
+  @keyframes recipe-hand {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+/* ─── The exam at home (components/home/ExamAtHome.js) ────────
+   One round of 9 seconds: Chilka draws with its eyes on the sheet, then
+   looks up at the screen, pencil at rest, and goes on. */
+.marker {
+  margin: 0 -0.08em;
+  padding: 0 0.16em 0.04em;
+  border-radius: 0.28em 0.1em 0.32em 0.12em;
+  background: linear-gradient(var(--marker) 0 0) 0 70% / 100% 82% no-repeat;
+  color: inherit;
+}
+.home-minute {
+  transform: rotate(-40deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-visible .marker {
+    animation: marker 0.55s cubic-bezier(0.5, 0.1, 0.3, 1) calc(0.6s + var(--i) * 0.35s) both;
+  }
+  @keyframes marker {
+    from {
+      background-size: 0 82%;
+    }
+  }
+  [data-move="exam"] {
+    --round: 9s;
+
+    [data-part="eyes"] {
+      animation: exam-eyes var(--round) ease-in-out infinite;
+    }
+    .m-arm-r {
+      animation: exam-draw var(--round) ease-in-out infinite;
+    }
+    .m-shin-l {
+      animation: exam-feet 2.4s ease-in-out infinite alternate;
+    }
+    .m-shin-r {
+      animation: exam-feet 2.4s ease-in-out -1.2s infinite alternate;
+    }
+  }
+  @keyframes exam-eyes {
+    0%,
+    62% {
+      transform: translate(3px, 4px);
+    }
+    68%,
+    94% {
+      transform: translate(4px, -2px);
+    }
+    100% {
+      transform: translate(3px, 4px);
+    }
+  }
+  @keyframes exam-draw {
+    0%,
+    12%,
+    24%,
+    36%,
+    48%,
+    60% {
+      transform: none;
+    }
+    6%,
+    30%,
+    54% {
+      transform: translateX(7px) rotate(-1.5deg);
+    }
+    18%,
+    42% {
+      transform: translateX(-4px) rotate(2deg);
+    }
+    68%,
+    94% {
+      transform: translateY(-5px) rotate(-5deg);
+    }
+  }
+  @keyframes exam-feet {
+    from {
+      transform: rotate(-9deg);
+    }
+    to {
+      transform: rotate(10deg);
+    }
+  }
+  .home-minute {
+    animation: home-minute 60s steps(60) infinite;
+  }
+  @keyframes home-minute {
+    to {
+      transform: rotate(320deg);
+    }
+  }
+  .home-steam {
+    animation: home-steam 2.6s ease-in-out infinite;
+  }
+  @keyframes home-steam {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  .home-cat {
+    transform-origin: 54px 45px;
+    animation: home-cat 3.6s ease-in-out infinite;
+  }
+  @keyframes home-cat {
+    50% {
+      transform: scaleY(0.95);
+    }
+  }
+  .home-tail {
+    transform-origin: 98px 40px;
+    animation: home-tail 5s ease-in-out infinite;
+  }
+  @keyframes home-tail {
+    0%,
+    70%,
+    100% {
+      transform: none;
+    }
+    85% {
+      transform: rotate(-14deg);
+    }
+  }
+}
+
+/* ─── What Chilka says ───────────────────────────────────────
+   The one speech bubble of the website: black handwriting on white. --say is
+   the height of the text. The tail points down; a place can move it. */
+.says {
+  --d: 120ms;
+  --step: 30ms;
+  position: absolute;
+  width: max-content;
+  padding: 8px 14px 7px;
+  border-radius: 18px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 2px);
+    width: 18px;
+    height: 12px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 20% 100%);
+  }
+}
+
+/* ─── Chilka behind the cards (components/start/Peek.js) ─────
+   --size is Chilka's width; the drawing is 282 units wide, 298 high.
+   Small screens: it looks over the top of the card, which cuts the drawing
+   at y = 166. Wide screens (76rem and up): it stands next to the card, its
+   soles (y = 268) on the card's bottom line. */
+.peek {
+  --size: 76px; /* tablets; phones are below */
+  --say: 15px;
+  --out: 1; /* towards the outside of the page: 1 right, -1 left */
+  position: absolute;
+  top: calc(var(--size) * -0.589);
+  width: var(--size);
+  pointer-events: none;
+
+  &[data-side="left"] {
+    --out: -1;
+    left: 5%;
+  }
+  &[data-side="right"] {
+    right: 5%;
+  }
+}
+@media (width < 40rem) {
+  .peek {
+    --size: 62px;
+    --say: 13px;
+  }
+}
+.peek[data-faded] {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.peek-stage {
+  display: none;
+}
+/* Not .peek itself: the body goes behind the card, the hands before it */
+.peek-body {
+  [data-phase="leave"] > & {
+    transform: translateY(58%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease-in,
+      visibility 0s 0.25s;
+  }
+}
+.peek-hands {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: opacity 0.12s;
+
+  [data-phase="leave"] > & {
+    opacity: 0;
+  }
+}
+/* On the white page the bubble needs an outline, which follows its tail */
+.peek-says {
+  --d: 120ms;
+  --step: 16ms;
+  z-index: 3;
+  bottom: calc(100% - var(--size) * 0.02);
+  display: flex;
+  column-gap: 7px;
+  padding: 5px 10px 4px;
+  border-radius: 12px;
+  background: #fff;
+  filter: drop-shadow(1px 0 0 var(--color-ink)) drop-shadow(-1px 0 0 var(--color-ink)) drop-shadow(0 1px 0 var(--color-ink)) drop-shadow(0 -1px 0 var(--color-ink));
+
+  &::after {
+    top: calc(100% - 1px);
+    width: 11px;
+    height: 7px;
+  }
+  [data-side="left"] > & {
+    left: 0;
+
+    &::after {
+      left: 30px;
+    }
+  }
+  [data-side="right"] > & {
+    right: 0;
+
+    &::after {
+      right: 30px;
+      scale: -1 1;
+    }
+  }
+}
+@media (width >= 76rem) {
+  /* As high as the card. The card covers the first 44 units of the drawing. */
+  .peek {
+    --size: 136px;
+    --say: 17px;
+    /* From its place to just outside the page */
+    --off: calc(50vw - 348px + var(--size) * 0.25);
+    top: 0;
+    bottom: 0;
+
+    &[data-side="left"] {
+      left: calc(var(--size) * -220 / 282);
+    }
+    &[data-side="right"] {
+      right: calc(var(--size) * -238 / 282);
+    }
+  }
+  .peek-body,
+  .peek-hands {
+    display: none;
+  }
+  /* A size container: 100cqh is the height of the card */
+  .peek-stage {
+    display: block;
+    position: absolute;
+    inset: 0;
+    container-type: size;
+  }
+  .peek-travel {
+    position: absolute;
+    bottom: calc(var(--size) * -30 / 282);
+    width: var(--size);
+    aspect-ratio: 282 / 298;
+  }
+  .peek-lift {
+    transform-origin: 47% 90%;
+
+    /* The speech bubble is in their place */
+    [data-part="sparks"] {
+      display: none;
+    }
+  }
+  .peek-shadow {
+    fill: rgb(10 10 10 / 0.1);
+  }
+  .peek-hole {
+    transform: scale(0);
+    fill: var(--color-ink);
+  }
+  .peek-shadow,
+  .peek-hole {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  /* Over the head, ending outside the card */
+  .peek-says {
+    bottom: calc(var(--size) * 252 / 282);
+    flex-direction: column;
+
+    [data-side="left"] > & {
+      right: calc(var(--size) * 62 / 282 + 14px);
+      left: auto;
+
+      &::after {
+        right: 26px;
+        left: auto;
+        scale: -1 1;
+      }
+    }
+    [data-side="right"] > & {
+      right: auto;
+      left: calc(var(--size) * 44 / 282 + 14px);
+
+      &::after {
+        right: auto;
+        left: 26px;
+        scale: 1;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek-body,
+  .peek-hands {
+    transition: none !important;
+  }
+  .peek[data-phase="leave"] .peek-stage,
+  .peek-umbrella {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peek-says {
+    animation: peek-says 0.25s ease-out calc(var(--d) - 120ms) backwards;
+
+    /* First the umbrella has to clear the way */
+    @media (width >= 76rem) {
+      [data-act="umbrella"][data-mood="hold"] > & {
+        --d: 600ms;
+      }
+    }
+  }
+  @keyframes peek-says {
+    from {
+      opacity: 0;
+      translate: 0 5px;
+    }
+  }
+
+  /* ── Small screens: four ways to look over the card ── */
+  .peek[data-phase="enter"] {
+    > .peek-hands {
+      animation: peek-hands 0.12s 0.5s backwards;
+    }
+    &[data-small="up"] > .peek-body {
+      animation: peek-up 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) backwards;
+    }
+    &[data-small="jump"] > .peek-body {
+      animation: peek-jump 0.65s ease-in-out backwards;
+    }
+    &[data-small="twice"] > .peek-body {
+      animation: peek-twice 0.7s ease-in-out backwards;
+    }
+    &[data-small="tilt"] > .peek-body {
+      transform-origin: 50% 90%;
+      animation: peek-tilt 0.65s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+    }
+  }
+  @keyframes peek-hands {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes peek-up {
+    from {
+      transform: translateY(58%);
+    }
+  }
+  @keyframes peek-jump {
+    0% {
+      transform: translateY(58%) rotate(calc(var(--out) * -12deg));
+    }
+    45% {
+      transform: translateY(-16%) rotate(calc(var(--out) * 10deg));
+    }
+    78% {
+      transform: translateY(5%);
+    }
+  }
+  @keyframes peek-twice {
+    0%,
+    58% {
+      transform: translateY(58%);
+    }
+    25%,
+    38% {
+      transform: translateY(24%);
+    }
+  }
+  @keyframes peek-tilt {
+    from {
+      transform: translate(calc(var(--out) * -30%), 58%) rotate(calc(var(--out) * -50deg));
+    }
+  }
+
+  /* ── Wide screens: the entrances (peekActs.js) ──
+     .peek-travel moves along the ground and takes the shadow with it,
+     .peek-lift moves and turns above it. */
+  .peek[data-phase="enter"] {
+    .peek-travel,
+    .peek-lift,
+    .peek-shadow,
+    .peek-hole {
+      animation-duration: var(--ms);
+      animation-fill-mode: both;
+    }
+    /* Out from behind the card on foot */
+    &[data-act="walk"] .peek-travel {
+      animation-name: peek-from-card;
+      animation-timing-function: linear;
+    }
+    /* Down from the sky */
+    &[data-act="umbrella"] {
+      .peek-travel {
+        animation-name: peek-drift;
+        animation-timing-function: ease-in-out;
+      }
+      .peek-lift {
+        animation-name: peek-float;
+      }
+      .peek-shadow {
+        animation-name: peek-land;
+      }
+    }
+    /* Running in from the edge of the page, bumping into the card */
+    &[data-act="run"] {
+      .peek-travel {
+        animation-name: peek-run;
+      }
+      .peek-lift {
+        animation-name: peek-bump;
+      }
+    }
+    /* Up through a hole in the paper */
+    &[data-act="hole"] {
+      .peek-lift {
+        animation-name: peek-pop;
+      }
+      .peek-hole {
+        animation-name: peek-open;
+      }
+      .peek-shadow {
+        animation-name: peek-land;
+      }
+    }
+    /* Over the top of the card */
+    &[data-act="over"] {
+      .peek-travel {
+        animation-name: peek-over-x;
+      }
+      .peek-lift {
+        animation-name: peek-over-y;
+      }
+      .peek-shadow {
+        animation-name: peek-land;
+      }
+    }
+    /* Backwards from the edge of the page */
+    &[data-act="moonwalk"] .peek-travel {
+      animation-name: peek-from-page;
+      animation-timing-function: cubic-bezier(0.3, 0.45, 0.7, 1);
+    }
+    /* A careful look, back again, then two little hops */
+    &[data-act="shy"] {
+      .peek-travel {
+        animation-name: peek-shy-x;
+      }
+      .peek-lift {
+        animation-name: peek-shy-y;
+      }
+    }
+    &[data-act="cartwheel"] {
+      .peek-travel {
+        animation-name: peek-from-card;
+        animation-timing-function: cubic-bezier(0.3, 0.4, 0.5, 1);
+      }
+      .peek-lift {
+        transform-origin: 47% 52%;
+        animation-name: peek-wheel;
+        animation-timing-function: cubic-bezier(0.3, 0.4, 0.5, 1);
+      }
+    }
+  }
+  /* Nothing shows below the ground: in the hole, or under the card */
+  .peek:is([data-phase="enter"]:is([data-act="hole"], [data-act="walk"], [data-act="cartwheel"], [data-act="shy"]), [data-phase="leave"]:is([data-out="sink"], [data-out="dash"])) .peek-clip {
+    clip-path: inset(-100vh -100vw 10.5%);
+  }
+  @keyframes peek-from-card {
+    from {
+      transform: translateX(calc(var(--out) * -108%));
+    }
+  }
+  @keyframes peek-from-page {
+    from {
+      transform: translateX(calc(var(--out) * var(--off)));
+    }
+  }
+  @keyframes peek-drift {
+    0% {
+      transform: translateX(calc(var(--out) * 45%));
+    }
+    35% {
+      transform: translateX(calc(var(--out) * 14%));
+    }
+    70% {
+      transform: translateX(calc(var(--out) * 26%));
+    }
+  }
+  @keyframes peek-float {
+    0% {
+      transform: translateY(-66vh) rotate(calc(var(--out) * 9deg));
+    }
+    35% {
+      transform: translateY(-42vh) rotate(calc(var(--out) * -8deg));
+    }
+    70% {
+      transform: translateY(-14vh) rotate(calc(var(--out) * 6deg));
+    }
+    90% {
+      transform: none;
+    }
+    95% {
+      transform: scale(1.05, 0.93);
+    }
+  }
+  /* The shadow grows as Chilka comes down */
+  @keyframes peek-land {
+    0%,
+    60% {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+  }
+  @keyframes peek-run {
+    0% {
+      transform: translateX(calc(var(--out) * var(--off)));
+      animation-timing-function: linear;
+    }
+    76% {
+      transform: translateX(calc(var(--out) * -14%));
+      animation-timing-function: cubic-bezier(0.3, 0.7, 0.5, 1);
+    }
+    90% {
+      transform: translateX(calc(var(--out) * 5%));
+    }
+  }
+  @keyframes peek-bump {
+    0%,
+    72% {
+      transform: none;
+    }
+    79% {
+      transform: rotate(calc(var(--out) * -9deg)) scale(0.93, 1.04);
+    }
+    90% {
+      transform: rotate(calc(var(--out) * 7deg));
+    }
+  }
+  @keyframes peek-pop {
+    0%,
+    18% {
+      transform: translateY(108%);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    55% {
+      transform: translateY(-38%) scale(0.97, 1.04);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+    82% {
+      transform: none;
+    }
+    90% {
+      transform: scale(1.06, 0.92);
+    }
+  }
+  @keyframes peek-open {
+    0%,
+    72% {
+      transform: scale(0);
+    }
+    18%,
+    50% {
+      transform: none;
+    }
+  }
+  /* Up behind the card, a look around, then the jump */
+  @keyframes peek-over-x {
+    0%,
+    48% {
+      transform: translateX(calc(var(--out) * -92%));
+      animation-timing-function: linear;
+    }
+    84% {
+      transform: none;
+    }
+  }
+  @keyframes peek-over-y {
+    0% {
+      transform: translateY(-20cqh);
+      animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1);
+    }
+    22%,
+    40% {
+      transform: translateY(calc(var(--size) * 0.46 - 100cqh));
+    }
+    48% {
+      transform: translateY(calc(var(--size) * 0.6 - 100cqh)) scale(1.04, 0.95);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    62% {
+      transform: translateY(calc(var(--size) * -0.02 - 100cqh)) rotate(calc(var(--out) * 10deg));
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+    84% {
+      transform: none;
+    }
+    91% {
+      transform: scale(1.07, 0.9);
+    }
+  }
+  @keyframes peek-shy-x {
+    0% {
+      transform: translateX(calc(var(--out) * -100%));
+    }
+    18%,
+    40% {
+      transform: translateX(calc(var(--out) * -46%));
+    }
+    52%,
+    62% {
+      transform: translateX(calc(var(--out) * -100%));
+    }
+    80% {
+      transform: translateX(calc(var(--out) * -45%));
+    }
+    98% {
+      transform: none;
+    }
+  }
+  @keyframes peek-shy-y {
+    0%,
+    52%,
+    62%,
+    80%,
+    98% {
+      transform: none;
+    }
+    18%,
+    40% {
+      transform: rotate(calc(var(--out) * 13deg));
+    }
+    71%,
+    89% {
+      transform: translateY(-13%);
+    }
+  }
+  @keyframes peek-wheel {
+    from {
+      transform: rotate(calc(var(--out) * -360deg));
+    }
+  }
+
+  /* ── Standing there ── */
+  .peek[data-phase="stay"] {
+    .peek-umbrella {
+      animation: peek-gone 0.7s ease-in forwards;
+    }
+    .m-fore-r {
+      animation-iteration-count: 6;
+    }
+    &[data-act="cartwheel"][data-mood="hold"] .peek-lift {
+      animation: peek-dizzy 1.5s ease-in-out;
+    }
+    &[data-mood="cheer"] .peek-lift {
+      animation: peek-hop 0.7s 2;
+    }
+  }
+  @keyframes peek-gone {
+    to {
+      transform: translate(calc(var(--out) * 30%), -110%) rotate(calc(var(--out) * 22deg));
+      opacity: 0;
+    }
+  }
+  @keyframes peek-dizzy {
+    20%,
+    60% {
+      transform: rotate(8deg);
+    }
+    40% {
+      transform: rotate(-8deg);
+    }
+    80% {
+      transform: rotate(-4deg);
+    }
+  }
+  @keyframes peek-hop {
+    0%,
+    100% {
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    40% {
+      transform: translateY(-16%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+    78% {
+      transform: none;
+    }
+    88% {
+      transform: scale(1.05, 0.93);
+    }
+  }
+
+  /* ── Leaving ── */
+  .peek[data-phase="leave"] {
+    &[data-out="dash"] .peek-travel {
+      animation: peek-dash 0.45s ease-in forwards;
+    }
+    &[data-out="away"] .peek-travel {
+      animation: peek-away 0.7s ease-in forwards;
+    }
+    &[data-out="sink"] {
+      .peek-lift {
+        animation: peek-sink 0.6s forwards;
+      }
+      .peek-hole {
+        animation: peek-shut 0.75s;
+      }
+      .peek-shadow {
+        opacity: 0;
+      }
+    }
+  }
+  @keyframes peek-dash {
+    99% {
+      visibility: visible;
+    }
+    to {
+      transform: translateX(calc(var(--out) * -108%));
+      visibility: hidden;
+    }
+  }
+  @keyframes peek-away {
+    99% {
+      visibility: visible;
+    }
+    to {
+      transform: translateX(calc(var(--out) * var(--off)));
+      visibility: hidden;
+    }
+  }
+  @keyframes peek-sink {
+    0% {
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+    35% {
+      transform: translateY(-16%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+    }
+    99% {
+      visibility: visible;
+    }
+    to {
+      transform: translateY(108%);
+      visibility: hidden;
+    }
+  }
+  @keyframes peek-shut {
+    25%,
+    75% {
+      transform: none;
+    }
+  }
+}
+
+/* ─── Chilka in the footer (components/site/FooterChilka.js) ──
+   --size is Chilka's width, --drop the length of the string. */
+.chilka {
+  --say: 30px;
+  --drop: 30px;
+  --way: 1; /* -1: from the right */
+  position: absolute;
+  z-index: 10;
+  width: var(--size);
+  color: var(--color-ink);
+  pointer-events: none;
+
+  .mascot * {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  [data-part="eyes"] {
+    transition: transform 0.2s ease-out;
+  }
+}
+.chilka[data-act="hang"] {
+  top: var(--drop);
+  right: 4.5%;
+}
+.chilka[data-act="push"] {
+  bottom: calc(var(--size) * -0.1);
+  left: 0;
+  transform: translateX(var(--x, -200px));
+}
+.chilka[data-side="right"] {
+  --way: -1;
+}
+.chilka[data-side="left"]:not([data-act="push"]) {
+  left: 0;
+}
+.chilka[data-side="right"]:not([data-act="push"]) {
+  right: 0;
+}
+@media (width < 1100px) {
+  .chilka[data-act="hang"] {
+    --drop: 88px;
+  }
+}
+@media (width < 640px) {
+  .chilka {
+    --say: 21px;
+  }
+  .chilka[data-act="hang"] {
+    --drop: 104px;
+    right: 3%;
+  }
+}
+
+/* Coming in and going out */
+.chilka-slide {
+  transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.chilka[data-act="hang"]:not(.is-in) .chilka-slide {
+  transform: translateY(calc(-100% - var(--drop) - 30px));
+}
+.chilka[data-act="peek"] .chilka-slide {
+  transform: translateX(calc(var(--way) * -20%)) rotate(calc(var(--way) * 30deg));
+}
+.chilka[data-act="peek"]:not(.is-in) .chilka-slide {
+  transform: translateX(calc(var(--way) * -125%)) rotate(calc(var(--way) * 55deg));
+}
+.chilka-swing {
+  position: relative;
+  transform-origin: 50% calc(var(--drop) * -1);
+}
+.chilka-string {
+  position: absolute;
+  bottom: 78%;
+  left: 52.4%;
+  width: 3px;
+  height: 400px;
+  background: var(--color-sun);
+
+  /* The knot around both ankles */
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    z-index: 1;
+    width: calc(var(--size) * 0.2);
+    height: 7px;
+    border-radius: 9px;
+    background: var(--color-sun);
+    translate: -50% 0;
+  }
+}
+
+/* The speech bubble; its tail points at Chilka */
+.chilka-says {
+  bottom: calc(100% + 4px);
+}
+.chilka[data-side="left"] .chilka-says {
+  left: 14%;
+  transform-origin: 30px 120%;
+
+  &::after {
+    left: 24px;
+  }
+}
+.chilka[data-side="right"] .chilka-says {
+  right: 14%;
+  transform-origin: calc(100% - 30px) 120%;
+
+  &::after {
+    right: 24px;
+    scale: -1 1;
+  }
+}
+.chilka[data-act="peek"][data-side="left"] .chilka-says {
+  left: 62%;
+}
+.chilka[data-act="peek"][data-side="right"] .chilka-says {
+  right: 62%;
+}
+.chilka[data-act="push"][data-side="left"] .chilka-says {
+  left: max(14%, 10px - var(--in, -200px));
+}
+.chilka[data-act="push"][data-side="right"] .chilka-says {
+  right: max(14%, 10px - var(--in, -200px));
+}
+.chilka[data-act="hang"] .chilka-says {
+  right: calc(100% + 8px);
+  bottom: 12%;
+  transform-origin: 110% 60%;
+
+  &::after {
+    top: 40%;
+    right: -11px;
+    width: 14px;
+    height: 16px;
+    clip-path: polygon(0 0, 100% 70%, 0 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chilka-slide {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chilka[data-act="hang"] .chilka-swing {
+    animation: chilka-swing 1.7s ease-in-out infinite alternate;
+  }
+  @keyframes chilka-swing {
+    from {
+      transform: rotate(4deg);
+    }
+    to {
+      transform: rotate(-4deg);
+    }
+  }
+  .chilka.is-giggling .mascot {
+    transform-origin: 134px 200px;
+    animation: chilka-giggle 0.24s ease-in-out 6;
+  }
+  @keyframes chilka-giggle {
+    25% {
+      transform: rotate(5deg) translateY(-4px);
+    }
+    75% {
+      transform: rotate(-5deg) translateY(-4px);
+    }
+  }
+  .chilka-says {
+    animation: chilka-says 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+  }
+  @keyframes chilka-says {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+}
+
+/* ─── The running mascot (components/mascot/Runner.js) ──────── */
+.runner {
+  transition: left 0.8s cubic-bezier(0.45, 0.1, 0.4, 1);
+}
+/* The letter for the feedback section (components/site/Postman.js) */
+.post-flag {
+  transform-origin: 74px 62px;
+  transform: rotate(90deg);
+  transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.postman[data-act="posted"] .post-flag {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .runner {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes post-thud {
+    30% {
+      transform: scale(1.08, 0.92);
+    }
+    60% {
+      transform: scale(0.96, 1.06);
+    }
+  }
+  .postman[data-act="posting"] .m-letter {
+    transform-origin: 74px 0;
+    animation: post-letter 0.8s ease-in forwards;
+  }
+  @keyframes post-letter {
+    35% {
+      transform: translateX(8px);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(30px) scaleX(0.05);
+    }
+  }
+  .postman[data-act="posted"] .postbox {
+    transform-origin: 50% 100%;
+    animation: post-thud 0.6s ease-out;
+  }
+}
+
+/* ─── Labels: centring and hover ──────────────────────────────
+   .label       Satoshi's letters sit a little low in their line; this
+                lifts a button label to the true middle of its button.
+   .hover-line  the one hover style for every option: a line drawn from
+                left to right under the words (menus, sets, filters,
+                footer, cards). Stays drawn for the current page. */
+.label {
+  display: inline-block;
+  translate: 0 -0.08em;
+}
+.hover-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 0.14em;
+  transition: background-size 0.3s ease-out;
+}
+:is(a, button):focus-visible .hover-line,
+[aria-current="page"] .hover-line {
+  background-size: 100% 1.5px;
+}
+@media (hover: hover) {
+  :is(a, button:enabled):hover .hover-line {
+    background-size: 100% 1.5px;
   }
 }

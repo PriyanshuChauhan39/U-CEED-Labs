@@ -1,6 +1,5 @@
 // Privacy Policy page: localhost:3000/privacy
 import LegalPage from "@/components/legal/LegalPage";
-import { ABOUT } from "@/data/site";
 
 export const metadata = {
   title: "Privacy Policy — U/CEED Labs",
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function PrivacyPage() {
-  return <LegalPage section={ABOUT.privacy} />;
+  return <LegalPage page="privacy" />;
 }

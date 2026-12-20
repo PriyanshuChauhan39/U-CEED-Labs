@@ -1,4 +1,4 @@
-# DesignPrep
+# U/CEED Labs
 
 A timed Part B practice examination (5 subjective questions, 120 minutes)
 in a computer-based-test style interface. On desktop it runs inside the
@@ -13,7 +13,7 @@ npm run dev      # then open http://localhost:3000
 
 ## Journey
 
-Welcome → Instructions → Examination (timer starts here) → Submit → Summary
+Homepage (`/`) → Practice (`/practice`): Welcome → Instructions → Examination (timer starts here) → Submit → Summary
 
 ## Where things live
 
@@ -23,9 +23,23 @@ Welcome → Instructions → Examination (timer starts here) → Submit → Summ
 | `src/data/exam.js` | Examinations (CEED 120 min, UCEED 60 min) and paper sets (A/B/C) |
 | `src/lib/examState.js` | All exam rules (navigation, Save & Next, Mark for Review, submit) |
 | `src/lib/questionStatus.js` | The 5 question statuses and counting helpers |
-| `src/lib/examStorage.js` | Saves the exam in the browser so refresh keeps your place |
-| `src/hooks/useExamTimer.js` | Countdown based on a saved deadline (never resets) |
+| `src/lib/examStorage.js` | Safety copy of the exam in case the browser crashes; erased when the student leaves |
+| `src/hooks/useExamTimer.js` | Countdown based on a saved deadline |
+| `src/hooks/useExitGuard.js` | Warns before leaving a running exam (Back, refresh, close) |
+| `src/components/layout/ExamControls.js` | Help and Home buttons beside the exam |
+| `src/components/home/` | Homepage, one file per section |
+| `src/data/home.js` | Homepage wording |
+| `src/data/papers.js` | Previous year papers (`/papers`): paste PDF links here |
+| `src/data/examGuide.js` | Exam date, key facts, brochure links and questions on `/papers`: update every exam year |
+| `src/data/site.js` | About page wording, links and contact details |
+| `src/data/legal.js` | Privacy policy, terms and copyright texts |
+| `src/data/resources.js` | Resource library (`/resources`): links, text and thumbnails |
+| `src/components/site/styles.js` | Type sizes used across the website |
+| `src/components/sketch/` | Line drawings (`drawings.js`), pen handwriting and grid paper |
+| `src/components/site/SiteFooter.js` | Footer sheet; the falling letters behind it are in `FooterLetters.js` |
 | `src/components/DesignPrepApp.js` | Holds the state and picks which screen to show |
+| `src/components/start/` | Choosing the examination and set, the first step of a practice |
+| `src/components/getready/` | The “pencils ready?” loading screen before sign-in (texts in `src/data/getReady.js`) |
 | `src/components/screens/` | Welcome, Instructions, Exam, Completion screens |
 | `src/components/exam/` | Top bar, question panel, action bar, sidebar, palette, submit dialog |
 | `src/components/ui/` | Buttons, brand mark, avatar, info icon, title band |

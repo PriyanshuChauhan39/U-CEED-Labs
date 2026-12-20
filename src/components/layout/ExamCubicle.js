@@ -5,9 +5,9 @@
 
 import Image from "next/image";
 import MonitorScreen from "./MonitorScreen";
-import SiteMenu from "@/components/site/SiteMenu";
+import ExamControls from "./ExamControls";
 
-export default function ExamCubicle({ children }) {
+export default function ExamCubicle({ onHelp, onHome, children }) {
   return (
     <div className="fixed inset-0 overflow-hidden">
       <div className="cubicle-stage">
@@ -27,8 +27,8 @@ export default function ExamCubicle({ children }) {
         </div>
       </div>
 
-      {/* Website menu — top-right of the window, outside the monitor */}
-      <SiteMenu className="absolute top-3 right-3 z-40 sm:top-4 sm:right-4" />
+      {/* Help and Home — top-right of the window, outside the monitor */}
+      <ExamControls onHelp={onHelp} onHome={onHome} className="absolute top-3 right-3 z-40 sm:top-4 sm:right-4" />
     </div>
   );
 }

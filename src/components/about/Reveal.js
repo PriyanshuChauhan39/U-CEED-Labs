@@ -1,11 +1,12 @@
 "use client";
 
 // Reveal — fades and lifts its content in when it scrolls into view.
+// Other props, such as data-quiet, go to the element itself.
 // (Styles: .reveal / .is-visible in globals.css. Respects "reduce motion".)
 
 import { useEffect, useRef, useState } from "react";
 
-export default function Reveal({ as: Tag = "div", delay = 0, className = "", children }) {
+export default function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -28,7 +29,7 @@ export default function Reveal({ as: Tag = "div", delay = 0, className = "", chi
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal ${visible ? "is-visible" : ""} ${className}`} style={{ "--d": `${delay}ms` }}>
+    <Tag ref={ref} className={`reveal ${visible ? "is-visible" : ""} ${className}`} style={{ "--d": `${delay}ms` }} {...rest}>
       {children}
     </Tag>
   );

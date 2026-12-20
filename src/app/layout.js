@@ -1,28 +1,29 @@
 // The outer HTML shell shared by every page: fonts, page title, global CSS.
 //
-// Fonts (free Google Fonts, served by Next.js):
-//   • Bricolage Grotesque — expressive display face for headings ("font-display")
-//   • DM Sans            — clean body face for the menu and About page ("font-body")
+// Fonts: Satoshi (loaded in globals.css) for everything, and Newsreader,
+// a serif from Google Fonts, for the second half of headlines.
 // The exam screens keep their own exam-portal fonts (Arial / Times).
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-display",
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
-const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata = {
-  title: "U/CEED Labs — Part B Practice",
+  title: "U/CEED Labs — Practice for UCEED and CEED",
   description:
-    "Practise CEED and UCEED Part B design questions in a timed, exam-like interface.",
+    "An independent practice platform for UCEED and CEED aspirants: timed Part B papers in an exam-like interface, previous year papers and learning resources.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} antialiased`}>
+    // data-scroll-behavior: page changes jump to the top instantly, while
+    // links within a page scroll smoothly.
+    <html lang="en" data-scroll-behavior="smooth" className={`${newsreader.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

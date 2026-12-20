@@ -38,7 +38,7 @@ export default function SubmitDialog({ summary, onCancel, onConfirm }) {
           </table>
           <p className="mt-3 text-[13px] text-zinc-700">
             Are you sure you want to submit? You will not be able to return to the
-            examination.
+            examination!
           </p>
           <div className="mt-4 flex justify-end gap-2">
             <Button variant="outline" onClick={onCancel} autoFocus>

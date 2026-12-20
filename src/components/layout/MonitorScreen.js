@@ -26,6 +26,7 @@ export default function MonitorScreen({ children }) {
     // ResizeObserver tells us whenever the monitor area changes size.
     const observer = new ResizeObserver(([entry]) => {
       const { width, height: boxHeight } = entry.contentRect;
+      if (!width) return; // the page is hidden (another page is open): nothing to measure
       const s = width / SCREEN_WIDTH;
       setScale(s);
       setHeight(boxHeight / s);

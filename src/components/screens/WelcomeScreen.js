@@ -5,85 +5,67 @@
 // There is no real account system yet: ANY name and password work.
 // The name is shown on every screen; the password is only checked
 // for being filled in and is never saved.
-// The two dropdowns choose which examination (CEED / UCEED) and which
-// paper set (A / B / C) to load.
+// The examination and paper set were chosen just before (start/ChoosePaper.js).
 
 import { useState } from "react";
 import Button from "@/components/ui/Button";
 import CandidateAvatar from "@/components/ui/CandidateAvatar";
-import { EXAM, EXAM_TYPES, PAPER_SETS } from "@/data/exam";
-import { getQuestions } from "@/lib/questionService";
+import { EXAM } from "@/data/exam";
 
-export default function WelcomeScreen({
-  initialName = "",
-  initialExamId = "",
-  initialSetId = "",
-  onSignIn,
-}) {
+export default function WelcomeScreen({ initialName = "", examName, summary, onSignIn }) {
   const [name, setName] = useState(initialName);
   const [password, setPassword] = useState("");
-  const [examId, setExamId] = useState(initialExamId);
-  const [setId, setSetId] = useState(initialSetId);
   const [error, setError] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault(); // stop the browser reloading the page
     if (!name.trim() || !password) {
-      setError("Please enter a name and any password.");
+      setError("Please enter a name and any password!");
       return;
     }
-    if (!examId || !setId) {
-      setError("Please select an examination and a paper set.");
-      return;
-    }
-    onSignIn({ name, examId, setId });
+    onSignIn({ name });
   }
-
-  // Summary line under the card, e.g. "UCEED · 2 Questions · 60 Minutes"
-  const selectedExam = EXAM_TYPES[examId];
-  const summary = selectedExam
-    ? `${selectedExam.name} · ${getQuestions(examId, setId || PAPER_SETS[0]).length} Questions · ${selectedExam.durationMinutes} Minutes`
-    : "Select an examination and paper set to begin.";
 
   return (
     <div className="flex flex-1 flex-col bg-white">
       <div className="h-5 shrink-0 bg-[#2f5fa7]" />
 
       {/* Grey band: brand on the left, candidate on the right */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 bg-[#5a5a5a] px-5 py-3 text-white">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 bg-[#5a5a5a] px-5 py-3 @max-3xl:gap-x-6 @max-3xl:gap-y-2.5 @max-3xl:px-6 text-white">
         <div>
-          <p className="text-[30px] leading-tight font-bold text-[#f5d742]">U/CEED Labs</p>
-          <p className="mt-1 text-[12px] text-white/90">
-            Keep your drawing sheets, pencils and colours ready before you begin.
+          <p className="text-[30px] leading-tight @max-3xl:text-[20px] font-bold text-[#f5d742]">U/CEED Labs</p>
+          <p className="mt-1 text-[12px] text-white/90 @max-3xl:mt-0.5 @max-3xl:text-[11px]">
+            Keep your drawing sheets, pencils and eraser ready before you begin.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <p className="text-[12px]">Candidate Name :</p>
+            <p className="text-[12px] @max-3xl:text-[11px]">Candidate Name :</p>
             {/* Updates live as the student types */}
-            <p className="max-w-[260px] truncate text-[20px] leading-tight text-[#f5d742]">
+            <p className="max-w-[260px] truncate text-[20px] leading-tight @max-3xl:text-[15px] text-[#f5d742]">
               {name.trim() || "—"}
             </p>
-            <p className="text-[12px]">
+            <p className="text-[12px] @max-3xl:text-[11px]">
               Subject :{" "}
               <span className="text-[#f5d742]">
-                {selectedExam ? `${selectedExam.name} ` : ""}
-                {EXAM.title}
+                {examName} {EXAM.title}
               </span>
             </p>
           </div>
-          <CandidateAvatar size={62} />
+          <span className="@max-3xl:[zoom:0.75]">
+            <CandidateAvatar size={62} />
+          </span>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 p-5">
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 p-5 @max-3xl:px-8">
         
 
         {/* Login card */}
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="w-full max-w-[400px] rounded-[3px] border border-zinc-300 bg-[#f2f2f2]"
+          className="w-full max-w-[400px] rounded-[3px] @max-3xl:max-w-[340px] border border-zinc-300 bg-[#f2f2f2]"
         >
           <h2 className="border-b border-zinc-300 bg-[#d9d9d9] px-5 py-2 text-[13px] font-bold text-zinc-800">
             Login
@@ -105,8 +87,14 @@ export default function WelcomeScreen({
             <IconField
               icon={<LockIcon />}
               label="Password"
-              type="password"
+              // Masked by styling, not type="password": any password works here,
+              // and Chrome would check it and open its own "change your
+              // password" warning over the exam.
+              type="text"
+              style={{ WebkitTextSecurity: "disc" }}
               autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
               placeholder="Enter any password"
               value={password}
               onChange={(v) => {
@@ -114,27 +102,6 @@ export default function WelcomeScreen({
                 setError("");
               }}
             />
-            {/* Examination + paper set, side by side to keep the card compact */}
-            <div className="grid grid-cols-2 gap-3">
-              <SelectField
-                label="Select Examination"
-                value={examId}
-                onChange={(v) => {
-                  setExamId(v);
-                  setError("");
-                }}
-                options={Object.values(EXAM_TYPES).map((e) => ({ value: e.id, label: e.name }))}
-              />
-              <SelectField
-                label="Select Paper Set"
-                value={setId}
-                onChange={(v) => {
-                  setSetId(v);
-                  setError("");
-                }}
-                options={PAPER_SETS.map((s) => ({ value: s, label: `Set ${s}` }))}
-              />
-            </div>
             <p className="min-h-4 text-[12px] text-red-600" role="alert">
               {error}
             </p>
@@ -148,45 +115,6 @@ export default function WelcomeScreen({
         <p className="text-[12px] text-zinc-500">{summary}</p>
       </div>
     </div>
-  );
-}
-
-// A dropdown styled to match the login inputs. The first, greyed-out
-// option is the placeholder ("Select Examination").
-function SelectField({ label, value, onChange, options }) {
-  return (
-    <label className="relative block">
-      <span className="sr-only">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`h-9 w-full appearance-none rounded-[3px] border border-zinc-300 bg-[#efefef] pr-8 pl-3 text-[13px] outline-none focus:border-[#3a9fe3] ${
-          value ? "text-zinc-900" : "text-zinc-400"
-        }`}
-      >
-        <option value="" disabled>
-          {label}
-        </option>
-        {options.map((o) => (
-          <option key={o.value} value={o.value} className="text-zinc-900">
-            {o.label}
-          </option>
-        ))}
-      </select>
-      {/* Small down arrow */}
-      <svg
-        className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-zinc-500"
-        width="12"
-        height="12"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        aria-hidden="true"
-      >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
-    </label>
   );
 }
 

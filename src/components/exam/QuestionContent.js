@@ -4,7 +4,7 @@
 export default function QuestionContent({ blocks }) {
   return (
     // "@7xl:" = larger text in full-screen mode on wide screens.
-    <div className="max-w-[72ch] space-y-2.5 text-[14px] leading-relaxed text-zinc-900 @7xl:space-y-3.5 @7xl:text-[17px]">
+    <div className="max-w-[72ch] space-y-2.5 text-[14px] leading-relaxed text-zinc-900 @max-3xl:text-[13px] @7xl:space-y-3.5 @7xl:text-[17px]">
       {blocks.map((block, i) => {
         switch (block.type) {
           case "paragraph":

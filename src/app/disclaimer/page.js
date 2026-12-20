@@ -1,6 +1,5 @@
 // Copyright & Disclaimer page: localhost:3000/disclaimer
 import LegalPage from "@/components/legal/LegalPage";
-import { ABOUT } from "@/data/site";
 
 export const metadata = {
   title: "Copyright & Disclaimer — U/CEED Labs",
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function DisclaimerPage() {
-  return <LegalPage section={ABOUT.disclaimer} />;
+  return <LegalPage page="disclaimer" />;
 }

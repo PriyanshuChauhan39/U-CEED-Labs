@@ -1,6 +1,6 @@
-// The home page ("/"). It simply shows the DesignPrep app.
-import DesignPrepApp from "@/components/DesignPrepApp";
+// The homepage ("/"). The exam itself lives at /practice.
+import HomePage from "@/components/home/HomePage";
 
 export default function Home() {
-  return <DesignPrepApp />;
+  return <HomePage />;
 }

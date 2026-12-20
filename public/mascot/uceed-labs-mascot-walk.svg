@@ -1,0 +1,79 @@
+<svg viewBox="-30 -10 330 300" xmlns="http://www.w3.org/2000/svg" width="330" height="300">
+  <ellipse cx="132" cy="265" rx="98" ry="12" fill="#e8e6e5" id="shadow"></ellipse>
+  <g transform="translate(0 0) scale(1 1)">
+    <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+      <g id="legs">
+        <g transform="translate(121.5 192) rotate(90)" id="l-leg">
+          <g transform="translate(18.5 0) rotate(0)" id="l-shin">
+            <g transform="translate(18.5 0) rotate(-90) scale(-1 1)" id="l-foot">
+              <g transform="translate(-111.6 -227.7)">
+                <path d="M102 231.2C98 229.5 95.5 233 95.2 237.4 80 236.5 63.5 245 62.3 261 62 265.5 64.5 266.5 67.5 267 83 269.8 104 268.5 121 265.3 122.6 264.9 122.9 263.5 122.9 262 123.3 254 122 247 119.3 241.6 121.3 238 120.3 234 117.5 233.2 112 233.5 107 233 102 231.2z" fill="#fff" stroke="#050505" stroke-width="4.6"></path>
+                <path d="M65 257.8C83 260.8 104 259.3 120.6 256M84.5 241.8C92 243.6 96.6 249 96.6 257.6M97.4 239.8L101.4 242.2" fill="none" stroke="#98948e" stroke-width="3.2"></path>
+                <path d="M102 231.2C98 229.5 95.5 233 95.2 237.4 80 236.5 63.5 245 62.3 261 62 265.5 64.5 266.5 67.5 267 83 269.8 104 268.5 121 265.3 122.6 264.9 122.9 263.5 122.9 262 123.3 254 122 247 119.3 241.6 121.3 238 120.3 234 117.5 233.2 112 233.5 107 233 102 231.2z" fill="none" stroke="#050505" stroke-width="4.6"></path>
+              </g>
+            </g>
+            <path d="M0 0H18.5" fill="none" stroke="#050505" stroke-width="15.6"></path>
+          </g>
+          <path d="M0 0H18.5" fill="none" stroke="#050505" stroke-width="15.6"></path>
+        </g>
+        <g transform="translate(146 192) rotate(90)" id="r-leg">
+          <g transform="translate(18.5 0) rotate(0)" id="r-shin">
+            <g transform="translate(18.5 0) rotate(-90) scale(-1 1)" id="r-foot">
+              <g transform="translate(-111.6 -227.7)">
+                <path d="M102 231.2C98 229.5 95.5 233 95.2 237.4 80 236.5 63.5 245 62.3 261 62 265.5 64.5 266.5 67.5 267 83 269.8 104 268.5 121 265.3 122.6 264.9 122.9 263.5 122.9 262 123.3 254 122 247 119.3 241.6 121.3 238 120.3 234 117.5 233.2 112 233.5 107 233 102 231.2z" fill="#fff" stroke="#050505" stroke-width="4.6"></path>
+                <path d="M65 257.8C83 260.8 104 259.3 120.6 256M84.5 241.8C92 243.6 96.6 249 96.6 257.6M97.4 239.8L101.4 242.2" fill="none" stroke="#98948e" stroke-width="3.2"></path>
+                <path d="M102 231.2C98 229.5 95.5 233 95.2 237.4 80 236.5 63.5 245 62.3 261 62 265.5 64.5 266.5 67.5 267 83 269.8 104 268.5 121 265.3 122.6 264.9 122.9 263.5 122.9 262 123.3 254 122 247 119.3 241.6 121.3 238 120.3 234 117.5 233.2 112 233.5 107 233 102 231.2z" fill="none" stroke="#050505" stroke-width="4.6"></path>
+              </g>
+            </g>
+            <path d="M0 0H18.5" fill="none" stroke="#050505" stroke-width="15.6"></path>
+          </g>
+          <path d="M0 0H18.5" fill="none" stroke="#050505" stroke-width="15.6"></path>
+        </g>
+      </g>
+      <g id="body">
+        <path d="M132 29.6L153.3 51.6 177.7 43.2 185.7 68.7 210.8 71.6 209.6 94.8 229 102 219.4 112.6 228 118 195 149.8 136.5 208.8 100 184.6 50 152 22.3 136.4 39.4 120.8 29.6 104.6 51.8 95.2 51 70.8 77.6 69 85.9 43.2 110.7 51.6z" fill="#ff6b12"></path>
+        <path d="M132 44L150.4 63.4 171 56.4 177.7 77.4 199.8 80.8 199 101.4 215 107 210.4 115.8 212.8 121.4 138 196 39.8 134.4 50.6 122.8 43.6 108.6 62.4 100.8 62.4 80.2 85.6 77.8 92.2 56.4 113 63.8z" fill="#fdd9a0"></path>
+        <g id="graphite">
+          <path d="M135.6 165L158.6 187 136.5 208.8 113 194z" fill="#464646"></path>
+          <path d="M114.4 191.8L135.6 166.6 156.6 186.4" fill="none" stroke="#1d1e1d" stroke-width="3.4" stroke-linejoin="miter"></path>
+        </g>
+        <path d="M132 29.6L153.3 51.6 177.7 43.2 185.7 68.7 210.8 71.6 209.6 94.8 229 102 219.4 112.6 228 118 195 149.8 136.5 208.8 100 184.6 50 152 22.3 136.4 39.4 120.8 29.6 104.6 51.8 95.2 51 70.8 77.6 69 85.9 43.2 110.7 51.6z" fill="none" stroke="#050505" stroke-width="5"></path>
+        <g id="face">
+          <g transform="translate(0 0)" fill="#050505" id="eyes">
+            <ellipse cx="117.4" cy="106.5" rx="5.6" ry="7.7"></ellipse>
+            <ellipse cx="153.5" cy="105" rx="5.6" ry="7.7"></ellipse>
+          </g>
+          <g fill="none" stroke="#050505" stroke-width="4.2" id="glasses">
+            <ellipse cx="112.3" cy="105.6" rx="20.1" ry="21.2"></ellipse>
+            <ellipse cx="158.8" cy="103.5" rx="19.8" ry="21.1"></ellipse>
+            <path stroke-width="5" d="M132.6 103.9H138.8M78.6 107.6L91.6 106M179.4 101.8L185.4 100.8"></path>
+          </g>
+          <g id="mouth">
+            <path d="M119.8 134.4C130 136.4 142 136.2 152.2 132.8 153 145 147.4 152.8 136 152.8 126 152.6 120.8 145 119.8 134.4z" fill="#050505" stroke="#050505" stroke-width="4"></path>
+            <path d="M125.6 145.2C130.6 140.4 139.6 140.6 145.4 147 140.6 153 130.6 152.8 125.6 145.2z" fill="#fd7923"></path>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(74 159) rotate(112)" id="l-arm">
+        <path d="M0 0H14" fill="none" stroke="#050505" stroke-width="16"></path>
+        <g transform="translate(14 0) rotate(-32)" id="l-forearm">
+          <path d="M0 0H12" fill="none" stroke="#050505" stroke-width="16"></path>
+          <g transform="translate(12 0) rotate(0)" id="l-hand">
+            <path d="M-2-8.4C1-13.6 10-15.8 17-13.8 24-12.6 27.4-7.4 25-3 28.4 0 28.2 5 25 7.2 25.2 13.4 19.4 16.2 13 15 6 16.6-.6 13.8-2.4 8.4-3.6 3-3.6-3.6-2-8.4z" fill="#fff" stroke="#050505" stroke-width="4.4"></path>
+            <path d="M25-3H14.5M25 7.2H14.5" fill="none" stroke="#050505" stroke-width="4"></path>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(207.3 132.7) rotate(78)" id="r-arm">
+        <path d="M0 0H14" fill="none" stroke="#050505" stroke-width="16"></path>
+        <g transform="translate(14 0) rotate(-30)" id="r-forearm">
+          <path d="M0 0H12" fill="none" stroke="#050505" stroke-width="16"></path>
+          <g transform="translate(12 0) rotate(0)" id="r-hand">
+            <path d="M-2-8.4C1-13.6 10-15.8 17-13.8 24-12.6 27.4-7.4 25-3 28.4 0 28.2 5 25 7.2 25.2 13.4 19.4 16.2 13 15 6 16.6-.6 13.8-2.4 8.4-3.6 3-3.6-3.6-2-8.4z" fill="#fff" stroke="#050505" stroke-width="4.4"></path>
+            <path d="M25-3H14.5M25 7.2H14.5" fill="none" stroke="#050505" stroke-width="4"></path>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

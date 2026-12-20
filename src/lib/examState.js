@@ -2,13 +2,13 @@
 // Exam state — every change to the exam goes through one of these
 // small functions. Each takes the current exam and returns a NEW
 // exam object (it never edits the old one). That makes the rules
-// easy to read in one place, and easy to save to the browser.
+// easy to read in one place.
 //
 // The exam object looks like:
 // {
 //   phase: "welcome" | "instructions" | "exam" | "submitted",
 //   candidateName: "Asha",      // typed on the sign-in screen
-//   examId: "CEED",             // chosen on the sign-in screen (CEED / UCEED)
+//   examId: "CEED",             // chosen before sign-in (CEED / UCEED)
 //   setId: "A",                 // chosen paper set (A / B / C)
 //   currentIndex: 0,            // which question is on screen (0 = Q1)
 //   statuses: ["notVisited", …] // one per question (see questionStatus.js)
@@ -36,16 +36,14 @@ export function createExam() {
 }
 
 /**
- * Sign In: remember the name (any name works) and the chosen examination
- * and paper set, prepare one status per question, and show the instructions.
+ * Sign In: remember the name (any name works), prepare one status per
+ * question of the chosen paper, and show the instructions.
  */
-export function signIn(exam, { name, examId, setId }) {
-  const questionCount = getQuestions(examId, setId).length;
+export function signIn(exam, { name }) {
+  const questionCount = getQuestions(exam.examId, exam.setId).length;
   return {
     ...exam,
     candidateName: name.trim(),
-    examId,
-    setId,
     currentIndex: 0,
     statuses: Array(questionCount).fill(STATUS.NOT_VISITED),
     phase: "instructions",
@@ -127,4 +125,9 @@ export function submitExam(exam, now, { timedOut = false } = {}) {
     timedOut,
     submittedAt: timedOut ? exam.deadline : now,
   };
+}
+
+/** "Appear for the exam": a fresh exam with this paper, waiting at sign-in. */
+export function choosePaper({ examId, setId }) {
+  return { ...createExam(), examId, setId };
 }

@@ -12,10 +12,10 @@ export default function ExamTopBar({
 }) {
   return (
     <header className="flex h-9 shrink-0 items-center justify-between bg-[#353535] px-3 text-white @7xl:h-12 @7xl:px-5">
-      <div className="flex items-center gap-2 @7xl:gap-3">
-        <span className="text-[14px] font-bold text-[#f5d742] @7xl:text-[17px]">U/CEED Labs</span>
+      <div className="flex items-center gap-2 whitespace-nowrap @max-lg:min-w-0 @max-lg:gap-1.5 @7xl:gap-3">
+        <span className="text-[14px] font-bold text-[#f5d742] @max-lg:text-[13px] @7xl:text-[17px]">U/CEED Labs</span>
         <span className="text-white/40">|</span>
-        <span className="text-[12px] text-white/90 @7xl:text-[14px]">
+        <span className="text-[12px] text-white/90 @max-lg:truncate @max-lg:text-[11px] @7xl:text-[14px]">
           {examName} {EXAM.title}
         </span>
       </div>
@@ -23,7 +23,7 @@ export default function ExamTopBar({
         <button
           type="button"
           onClick={onOpenInstructions}
-          className="flex items-center gap-1.5 rounded-sm px-1.5 py-1 text-[12px] font-bold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white @7xl:text-[14px]"
+          className="flex items-center gap-1.5 rounded-sm px-1.5 py-1 text-[12px] font-bold @max-lg:text-[11px] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white @7xl:text-[14px]"
         >
           <InfoIcon /> Instructions
         </button>
