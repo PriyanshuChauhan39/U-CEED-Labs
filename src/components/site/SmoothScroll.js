@@ -6,8 +6,10 @@
 //    Where the last of them ends, normal scrolling begins.
 // 2. Everywhere else the page stays under the reader's control. A trackpad is
 //    smooth by itself: the page follows the fingers and stops with them. A
-//    mouse wheel moves in steps: the page glides from one to the next, and
-//    turns round at once when the wheel does.
+//    mouse wheel moves in steps, which Safari, for one, shows as jumps: the
+//    page glides from one to the next, the same in every browser, and turns
+//    round at once when the wheel does.
+// 3. Links within a page: Safari rushes there in 0.2 s, so it travels here too.
 // Keyboard and scrollbar stay as the browser does them. Touch screens use
 // the browser's own snapping ([data-screen] in globals.css). Nothing changes
 // for people who ask for reduced motion.
@@ -24,9 +26,16 @@ const SPARE = 48; // px a section may be taller than the window and still fit
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const limit = (value, min, max) => Math.max(min, Math.min(max, value));
 
-// A mouse wheel with clicks reports its steps as multiples of 120. Anything
-// finer is a trackpad, or a mouse that scrolls like one.
-const isTrackpad = (e) => e.deltaMode === 0 && e.wheelDeltaY % 120 !== 0;
+// Is this a trackpad (or a mouse that scrolls like one) or a wheel that clicks?
+// A clicking wheel counts in lines. Counted in pixels, its steps are multiples
+// of 120 on Windows and Linux. A Mac speeds the wheel up, which leaves
+// fractions (13.9996) or whole lines, while a trackpad starts with a few whole
+// pixels. So ask at the start of a movement.
+function isTrackpad(e, mode) {
+  if (mode !== 0) return false;
+  if (!navigator.platform.startsWith("Mac")) return e.wheelDeltaY % 120 !== 0;
+  return Number.isInteger(e.deltaY) && e.deltaY % LINE !== 0;
+}
 
 // Something under the pointer that can scroll by itself goes first.
 function scrollsItself(element, down) {
@@ -64,6 +73,9 @@ export default function SmoothScroll() {
     let pushed = 0;
     let isSpent = false;
     let jumpEnd = 0;
+    // What the reader scrolls with, decided at the start of every movement
+    let onTrackpad = true;
+    let lastWheel = 0;
 
     const stop = () => {
       cancelAnimationFrame(frame);
@@ -119,17 +131,21 @@ export default function SmoothScroll() {
     }
 
     function onWheel(e) {
+      const mode = e.deltaMode; // read first, or Firefox turns lines into pixels
+      const now = performance.now();
+      if (now - lastWheel > PAUSE) onTrackpad = isTrackpad(e, mode);
+      lastWheel = now;
       if (reduced.matches || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY || root.style.overflow === "hidden") return;
       if (scrollsItself(e.target, e.deltaY > 0)) return;
       const stops = findStops();
       // The browser is scrolling already, or does it best
-      if (!e.cancelable || (!stops.length && isTrackpad(e))) return stop();
+      if (!e.cancelable || (!stops.length && onTrackpad)) return stop();
       e.preventDefault();
+      if (isJumping && !stops.length) stop(); // on the way to a link: the reader decides
 
-      const delta = e.deltaY * [1, LINE, window.innerHeight][e.deltaMode];
+      const delta = e.deltaY * [1, LINE, window.innerHeight][mode];
       const size = Math.abs(delta);
-      const now = performance.now();
       // A new movement: after a pause, the other way, with more force than
       // before, or a mouse wheel that is simply turned on and on
       const isNew =
@@ -146,10 +162,10 @@ export default function SmoothScroll() {
       }
       if (isSpent) return;
 
-      const y = window.scrollY;
+      const y = Math.max(0, window.scrollY); // Safari: less than 0 while it bounces at the top
       const end = stops.at(-1) ?? 0;
       const isOnScreens = delta > 0 ? y < end - 2 : y <= end + 2;
-      if (!isOnScreens && isTrackpad(e)) {
+      if (!isOnScreens && onTrackpad) {
         stop();
         // Back at the full screens: rest there until the next movement
         if (delta < 0 && y + delta <= end) isSpent = true;
@@ -163,10 +179,27 @@ export default function SmoothScroll() {
       if (to !== undefined) jump(to);
     }
 
+    function onClick(e) {
+      const link = e.target.closest?.('main a[href^="#"]');
+      const goal = link && document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!goal || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || reduced.matches) return;
+      e.preventDefault();
+      const from = window.scrollY;
+      const space = parseFloat(getComputedStyle(root).scrollPaddingTop) + parseFloat(getComputedStyle(goal).scrollMarginTop);
+      const to = goal.getBoundingClientRect().top + from - space;
+      // The browser follows the link first: address, back button and keyboard
+      // focus are right. Then, before that is seen, the trip starts over here.
+      window.location.hash = link.hash;
+      put(from);
+      jump(limit(to, 0, root.scrollHeight - window.innerHeight));
+    }
+
     window.addEventListener("wheel", onWheel, { passive: false });
+    if (navigator.vendor.startsWith("Apple")) window.addEventListener("click", onClick);
     return () => {
       stop();
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("click", onClick);
     };
   }, []);
   return null;
