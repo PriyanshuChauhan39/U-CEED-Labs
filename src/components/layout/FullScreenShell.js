@@ -7,5 +7,5 @@
 // apply, so the monitor view is unchanged.
 
 export default function FullScreenShell({ children }) {
-  return <div className="fixed inset-0 flex flex-col overflow-auto bg-white">{children}</div>;
+  return <div data-own-cursor="" className="fixed inset-0 flex flex-col overflow-auto bg-white">{children}</div>;
 }

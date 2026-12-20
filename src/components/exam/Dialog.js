@@ -28,6 +28,7 @@ export default function Dialog({ role, ground, label, aside, scene, lead, rest, 
   return (
     <dialog
       ref={ref}
+      data-own-cursor=""
       role={role}
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-text`}

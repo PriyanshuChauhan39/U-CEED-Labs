@@ -9,7 +9,7 @@ import ExamControls from "./ExamControls";
 
 export default function ExamCubicle({ onHelp, onHome, children }) {
   return (
-    <div className="fixed inset-0 overflow-hidden">
+    <div data-own-cursor="" className="fixed inset-0 overflow-hidden">
       <div className="cubicle-stage">
         {/* Your original illustration, shown as-is. */}
         <Image

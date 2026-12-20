@@ -1,6 +1,6 @@
 "use client";
 
-// The mouse pointer of every page: a hand in the mascot's style, drawn by the
+// The mouse pointer of the website: a hand in the mascot's style, drawn by the
 // page itself, because a browser doesn't always show a picture as pointer.
 // The normal pointer is hidden only while this one is on screen (data-hand).
 //
@@ -9,7 +9,9 @@
 //   press   a click: the finger pokes, with three little lines
 //   hold    mouse button kept down, or dragging: the hand closes
 //
-// Fingers and pens never see it. Looks and movements: globals.css, "The hand".
+// The exam keeps the normal pointer, like the real one: everything inside
+// `data-own-cursor`. Fingers and pens never see the hand.
+// Looks and movements: globals.css, "The hand".
 import { useEffect, useRef } from "react";
 
 const CLICKABLE =
@@ -77,6 +79,7 @@ export default function HandCursor() {
 
     const onMove = (e) => {
       if (e.pointerType !== "mouse") return;
+      if (e.target.closest?.("[data-own-cursor]")) return hide();
       hand.style.translate = `${e.clientX}px ${e.clientY}px`;
       if (press && !(e.buttons & 1)) release(); // let go outside the window
       if (press && !press.held && Math.hypot(e.clientX - press.x, e.clientY - press.y) > HOLD_MOVE) hold();
@@ -87,7 +90,7 @@ export default function HandCursor() {
     const onDown = (e) => {
       if (e.pointerType !== "mouse") return hide();
       onMove(e);
-      if (e.button !== 0) return;
+      if (e.button !== 0 || !shown) return;
       press = { x: e.clientX, y: e.clientY, held: false, timer: setTimeout(hold, HOLD_AFTER) };
       if (e.target.closest?.(".footer-piece")) hold();
       pose();

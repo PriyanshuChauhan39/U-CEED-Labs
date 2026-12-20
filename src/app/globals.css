@@ -178,14 +178,18 @@ body {
   font-family: "Times New Roman", Times, serif;
 }
 
-/* The hand: the mouse pointer of every page, drawn by HandCursor.js (its four
-   poses are listed there). The fingertip is the spot that clicks. Until the
-   mouse first moves, the browser shows a picture of the same hand: draw that
-   again (public/cursors) when --hand-size changes. */
+/* The hand: the mouse pointer of the website, not of the exam
+   (data-own-cursor). HandCursor.js draws it and lists its four poses. The
+   fingertip is the spot that clicks. Until the mouse first moves, the browser
+   shows a picture of the same hand: draw that again (public/cursors) when
+   --hand-size changes. */
 @layer base {
-  * {
+  :not([data-own-cursor] *) {
     cursor: pointer;
     cursor: image-set(url("/cursors/pointing-hand.png") 1x, url("/cursors/pointing-hand@2x.png") 2x) 12 3, pointer;
+  }
+  [data-own-cursor] {
+    cursor: auto;
   }
 }
 [data-hand],
