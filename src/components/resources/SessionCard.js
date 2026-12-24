@@ -11,37 +11,32 @@ import { FOCUS } from "@/components/site/styles";
 import { Art, Line } from "@/components/sketch/Pen";
 import Sketch from "@/components/sketch/Sketch";
 
-const INK = "var(--color-ink)";
-const WHITE = "#fff";
-
-// paper / stub   the two colours     on   writing on the stub
-// tilt           how it lies         lines   drawing, in an 80 × 60 box
+// paper / stub   the two colours; the stub has white writing
+// tilt           how it lies
+// lines          drawing, in an 80 × 60 box
 const LOOKS = {
   call: {
     paper: "var(--color-lilac)",
     stub: "var(--color-blue)",
-    on: WHITE,
     tilt: "-1.8deg",
     lines: ["M8 12C23 10 38 10 52 12c2 12 2 24 0 36-15 2-30 2-44 0-2-12-2-24 0-36z", "M53 27l18-11c1 9 1 19 0 28L53 33"],
   },
   review: {
     paper: "var(--color-sun)",
     stub: "var(--color-orange)",
-    on: INK,
     tilt: "1.2deg",
     lines: ["M30 40L60 8l9 8-31 32-11 4z", "M53 15l9 9", "M6 52c5-9 9-9 10-2s5 6 9-1"],
   },
   question: {
     paper: "var(--color-lime)",
     stub: "var(--color-green)",
-    on: INK,
     tilt: "-0.8deg",
     lines: ["M12 7c19-2 38-2 56 0 3 12 3 24 0 35-11 1-22 2-32 1L23 54l1-12-12-1C9 30 9 18 12 7z", "M33 19c2-8 15-7 14 1 0 5-7 5-7 10", "M40 35.6v.4"],
   },
 };
 
 export default function SessionCard({ session: s }) {
-  const { paper, stub, on, tilt, lines } = LOOKS[s.icon];
+  const { paper, stub, tilt, lines } = LOOKS[s.icon];
   const [large, small] = s.meta;
   return (
     <a href={s.href} target="_blank" rel="noopener noreferrer" className={`ticket flex h-full flex-col text-left text-ink ${FOCUS}`} style={{ "--tilt": tilt }}>
@@ -65,7 +60,7 @@ export default function SessionCard({ session: s }) {
           </span>
         </span>
       </span>
-      <span className="ticket-stub flex items-center justify-between gap-3 px-5 pt-4 pb-5 tablet:px-4 tablet:pt-3.5 tablet:pb-4" style={{ background: stub, color: on }}>
+      <span className="ticket-stub flex items-center justify-between gap-3 px-5 pt-4 pb-5 text-white tablet:px-4 tablet:pt-3.5 tablet:pb-4" style={{ background: stub }}>
         <span>
           <span className="block text-h4 leading-none font-bold tracking-[-0.025em]">{large}</span>{" "}
           <span className="mt-0.5 block text-detail leading-none">{small}</span>

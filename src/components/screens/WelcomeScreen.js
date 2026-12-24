@@ -10,6 +10,7 @@
 import { useState } from "react";
 import Button from "@/components/ui/Button";
 import CandidateAvatar from "@/components/ui/CandidateAvatar";
+import InfoIcon from "@/components/ui/InfoIcon";
 import { EXAM } from "@/data/exam";
 
 export default function WelcomeScreen({ initialName = "", examName, summary, onSignIn }) {
@@ -59,61 +60,88 @@ export default function WelcomeScreen({ initialName = "", examName, summary, onS
       </div>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-3 p-5 @max-3xl:px-8">
-        
+        {/* Login card, with the help box next to it */}
+        <div className="relative w-full max-w-[400px] @max-3xl:max-w-[340px]">
+          <SignInHelp />
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            aria-describedby="sign-in-help"
+            className="rounded-[3px] border border-zinc-300 bg-[#f2f2f2]"
+          >
+            <h2 className="border-b border-zinc-300 bg-[#d9d9d9] px-5 py-2 text-[13px] font-bold text-zinc-800">
+              Login
+            </h2>
+            <div className="space-y-3 px-5 pt-4 pb-4">
+              <IconField
+                icon={<UserIcon />}
+                label="Candidate name"
+                type="text"
+                autoComplete="name"
+                maxLength={40}
+                placeholder="Enter your name"
+                value={name}
+                onChange={(v) => {
+                  setName(v);
+                  setError("");
+                }}
+              />
+              <IconField
+                icon={<LockIcon />}
+                label="Password"
+                // Masked by styling, not type="password": any password works here,
+                // and Chrome would check it and open its own "change your
+                // password" warning over the exam.
+                type="text"
+                style={{ WebkitTextSecurity: "disc" }}
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="Enter any password"
+                value={password}
+                onChange={(v) => {
+                  setPassword(v);
+                  setError("");
+                }}
+              />
+              <p className="min-h-4 text-[12px] text-red-600" role="alert">
+                {error}
+              </p>
+              <Button type="submit" variant="signin" size="lg" className="w-full">
 
-        {/* Login card */}
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="w-full max-w-[400px] rounded-[3px] @max-3xl:max-w-[340px] border border-zinc-300 bg-[#f2f2f2]"
-        >
-          <h2 className="border-b border-zinc-300 bg-[#d9d9d9] px-5 py-2 text-[13px] font-bold text-zinc-800">
-            Login
-          </h2>
-          <div className="space-y-3 px-5 pt-4 pb-4">
-            <IconField
-              icon={<UserIcon />}
-              label="Candidate name"
-              type="text"
-              autoComplete="name"
-              maxLength={40}
-              placeholder="Enter your name"
-              value={name}
-              onChange={(v) => {
-                setName(v);
-                setError("");
-              }}
-            />
-            <IconField
-              icon={<LockIcon />}
-              label="Password"
-              // Masked by styling, not type="password": any password works here,
-              // and Chrome would check it and open its own "change your
-              // password" warning over the exam.
-              type="text"
-              style={{ WebkitTextSecurity: "disc" }}
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              placeholder="Enter any password"
-              value={password}
-              onChange={(v) => {
-                setPassword(v);
-                setError("");
-              }}
-            />
-            <p className="min-h-4 text-[12px] text-red-600" role="alert">
-              {error}
-            </p>
-            <Button type="submit" variant="signin" size="lg" className="w-full">
-
-              Sign In
-            </Button>
-          </div>
-        </form>
+                Sign In
+              </Button>
+            </div>
+          </form>
+        </div>
 
         <p className="text-[12px] text-zinc-500">{summary}</p>
       </div>
+    </div>
+  );
+}
+
+// Tells first-time visitors that this login is only for show. Next to the card
+// where there is room (the monitor), otherwise above it; the arrow points at
+// the card. It pops up once the loading screen has lifted.
+function SignInHelp() {
+  return (
+    <div
+      id="sign-in-help"
+      role="note"
+      className="relative mb-3.5 origin-bottom border border-[#b9d8ee] bg-[#e4f2fb] px-4 py-3 text-[12px] leading-[1.5] text-zinc-800 transition-[opacity,scale] delay-700 duration-300 motion-reduce:transition-none starting:scale-90 starting:opacity-0 @min-[960px]:absolute @min-[960px]:top-1/2 @min-[960px]:left-full @min-[960px]:mb-0 @min-[960px]:ml-5 @min-[960px]:w-[232px] @min-[960px]:origin-left @min-[960px]:-translate-y-1/2"
+    >
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-[7px] left-1/2 size-3 -translate-x-1/2 rotate-45 border-r border-b border-[#b9d8ee] bg-[#e4f2fb] @min-[960px]:top-1/2 @min-[960px]:bottom-auto @min-[960px]:-left-[7px] @min-[960px]:translate-x-0 @min-[960px]:-translate-y-1/2 @min-[960px]:border-r-0 @min-[960px]:border-l"
+      />
+      <p className="flex items-center gap-2 text-[13px] font-bold text-zinc-900">
+        <InfoIcon />
+        Just for the exam feel!
+      </p>
+      <p className="mt-1.5">
+        Enter <strong>any name</strong> and <strong>any password</strong>. This is not a real login: nothing is sent to us, and it resets for every new exam.
+      </p>
     </div>
   );
 }
