@@ -48,8 +48,10 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-3 z-40 px-gutter">
-      <div className="mx-auto max-w-[900px] rounded-[14px] border border-ink/10 bg-paper">
-        <div className="flex h-bar items-center justify-between gap-4 pr-2 pl-5 phone:pr-1 phone:pl-4">
+      {/* Round ends like the button inside: half the bar's height (plus its
+          border), so the corners stay the same when the menu opens. */}
+      <div className="mx-auto max-w-[900px] rounded-[calc(var(--spacing-bar)/2+1px)] border border-ink/10 bg-paper">
+        <div className="flex h-bar items-center justify-between gap-4 pr-2 pl-6 phone:pr-1 phone:pl-5">
           <Link href="/" onClick={close} className={`text-body font-bold tracking-[-0.03em] ${FOCUS}`}>
             {SITE.name}
           </Link>
@@ -92,7 +94,7 @@ export default function SiteHeader() {
           }`}
         >
           <nav aria-label="Mobile" className="overflow-hidden">
-            <div className="px-5 pt-1 pb-5 phone:px-4 phone:pb-4">
+            <div className="px-6 pt-1 pb-6 phone:px-5 phone:pb-5">
               <ul>
                 {LINKS.map((l) => (
                   <li key={l.href}>
